@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#FAF7F2" />
+  <title>贝多芬变奏曲 · v6 创作与演奏全流程</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --bg-band: #F3EEE5;
+      --surface: #FFFFFF;
+      --border: #E3DDD2;
+      --border-strong: #D4CBB9;
+      --ink: #1D2636;
+      --ink-sub: #525D70;
+      --ink-muted: #768091;
+
+      --green: #1C7A4A;
+      --green-bg: #EAF6EF;
+      --green-bd: #B6DFC7;
+
+      --amber: #B56712;
+      --amber-bg: #FEF4E6;
+      --amber-bd: #EBC899;
+
+      --red: #BD3B2C;
+      --red-bg: #FDF0EE;
+      --red-bd: #F0C1BA;
+
+      --s0: #2C5E8A; --s0-bg: #EBF3FA; --s0-bd: #BDD6EC;
+      --s1: #345973; --s1-bg: #EDF2F7; --s1-bd: #C4D4E0;
+      --s2: #1D6E6B; --s2-bg: #E8F5F4; --s2-bd: #B9DFDD;
+      --s3: #B56712; --s3-bg: #FEF4E6; --s3-bd: #EBC899;
+      --s4: #6A468F; --s4-bg: #F4EEFA; --s4-bd: #D5C1EB;
+      --s5: #7E3A64; --s5-bg: #F9EDF4; --s5-bd: #E6C1D8;
+
+      --radius: 16px;
+      --radius-sm: 11px;
+      --shadow: 0 6px 20px rgba(29, 38, 54, 0.06);
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(68px + env(safe-area-inset-top)); }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(40px + env(safe-area-inset-bottom));
+    }
+
+    /* Reading progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--s0), var(--amber), var(--green));
+      z-index: 200;
+      transition: width 80ms linear;
+    }
+
+    .container {
+      width: min(880px, calc(100% - 28px));
+      margin: 0 auto;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: calc(26px + env(safe-area-inset-top));
+      padding-bottom: 18px;
+    }
+
+    .hero-accent {
+      width: 56px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--amber);
+      margin-bottom: 14px;
+    }
+
+    .hero-eyebrow {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 6.2vw, 34px);
+      line-height: 1.28;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      color: var(--ink-sub);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--bg-band);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .legend-green { color: var(--green); }
+    .legend-green .legend-dot { background: var(--green); }
+    .legend-amber { color: var(--amber); }
+    .legend-amber .legend-dot { background: var(--amber); }
+    .legend-red { color: var(--red); }
+    .legend-red .legend-dot { background: var(--red); }
+
+    /* Sticky horizontal pill nav */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .nav-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 10px 14px;
+      max-width: 908px;
+      margin: 0 auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .nav-scroll::-webkit-scrollbar { display: none; }
+
+    .nav-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-sub);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+
+    .nav-pill.is-new {
+      border-color: var(--amber-bd);
+      color: var(--amber);
+      background: var(--amber-bg);
+    }
+
+    .nav-pill.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    /* Sections */
+    .section {
+      padding: 20px 0 8px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-note {
+      font-size: 13px;
+      color: var(--ink-sub);
+      margin: 2px 0 12px;
+    }
+
+    /* Section 1: Compact Interactive Flow Map */
+    .minimap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .mini-node {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 140ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .mini-node:active { transform: scale(0.99); }
+
+    .mini-node.is-new {
+      background: var(--amber-bg);
+      border-color: var(--amber);
+    }
+
+    .mini-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mini-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mini-phase {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-sub {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-top: 2px;
+    }
+
+    .mini-branch {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .branch-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-bd); }
+    .branch-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-bd); }
+
+    .mini-arrow {
+      display: flex;
+      justify-content: center;
+      padding: 3px 0;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .mini-delivery {
+      margin-top: 4px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Section 2: Three Parallel Gold-Standard Lenses */
+    .lens-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .lens-card {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      padding: 14px 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+      position: relative;
+    }
+
+    .lens-card:active { transform: scale(0.99); }
+    .lens-card[data-lens="comp"] { background: var(--s2-bg); border-color: var(--s2-bd); }
+    .lens-card[data-lens="beethoven"] { background: var(--s0-bg); border-color: var(--s0-bd); }
+    .lens-card[data-lens="perf"] { background: var(--s3-bg); border-color: var(--s3); border-width: 2px; }
+
+    .lens-card.is-selected {
+      box-shadow: 0 0 0 3px rgba(29, 38, 54, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .lens-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .lens-name {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .lens-card[data-lens="comp"] .lens-name { color: var(--s2); }
+    .lens-card[data-lens="beethoven"] .lens-name { color: var(--s0); }
+    .lens-card[data-lens="perf"] .lens-name { color: var(--s3); }
+
+    .lens-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .lens-card[data-lens="comp"] .lens-tag { background: var(--s2); }
+    .lens-card[data-lens="beethoven"] .lens-tag { background: var(--s0); }
+    .lens-card[data-lens="perf"] .lens-tag { background: var(--s3); }
+
+    .lens-ref {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    .lens-desc {
+      font-size: 14.5px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .lens-hint {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-sub);
+    }
+
+    .filter-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .filter-banner.visible { display: flex; }
+
+    .filter-clear {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+
+    /* Mode toggle for Stage cards */
+    .seg-toggle {
+      display: inline-flex;
+      background: var(--bg-band);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      min-height: 34px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(29, 38, 54, 0.08);
+    }
+
+    /* Stage Cards */
+    .stages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .stage-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: opacity 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+    }
+
+    .stage-card.is-new {
+      border-color: var(--s3);
+      border-width: 2px;
+    }
+
+    .stage-card.is-dimmed {
+      opacity: 0.34;
+    }
+
+    .stage-card.is-pulse {
+      box-shadow: 0 0 0 4px rgba(181, 103, 18, 0.28), var(--shadow);
+    }
+
+    .stage-head {
+      width: 100%;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+      padding: 13px 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stage-card[data-stage="0"] .stage-head { background: var(--s0-bg); }
+    .stage-card[data-stage="1"] .stage-head { background: var(--s1-bg); }
+    .stage-card[data-stage="2"] .stage-head { background: var(--s2-bg); }
+    .stage-card[data-stage="3"] .stage-head { background: var(--s3-bg); border-bottom-color: var(--s3-bd); }
+    .stage-card[data-stage="4"] .stage-head { background: var(--s4-bg); }
+    .stage-card[data-stage="5"] .stage-head { background: var(--s5-bg); }
+
+    .stage-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .stage-card[data-stage="0"] .stage-num, .stage-card[data-stage="0"] .phase-pill { background: var(--s0); }
+    .stage-card[data-stage="1"] .stage-num, .stage-card[data-stage="1"] .phase-pill { background: var(--s1); }
+    .stage-card[data-stage="2"] .stage-num, .stage-card[data-stage="2"] .phase-pill { background: var(--s2); }
+    .stage-card[data-stage="3"] .stage-num, .stage-card[data-stage="3"] .phase-pill { background: var(--s3); }
+    .stage-card[data-stage="4"] .stage-num, .stage-card[data-stage="4"] .phase-pill { background: var(--s4); }
+    .stage-card[data-stage="5"] .stage-num, .stage-card[data-stage="5"] .phase-pill { background: var(--s5); }
+
+    .stage-head-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stage-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .phase-pill {
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 7px;
+    }
+
+    .meta-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      color: var(--ink-sub);
+    }
+
+    .stage-card.is-new .meta-badge {
+      background: var(--s3);
+      border-color: var(--s3);
+      color: #FFFFFF;
+    }
+
+    .stage-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .stage-chevron {
+      font-size: 12px;
+      color: var(--ink-sub);
+      margin-top: 6px;
+      transition: transform 180ms ease;
+      flex-shrink: 0;
+    }
+    .stage-card.is-collapsed .stage-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .stage-body {
+      padding: 15px;
+    }
+    .stage-card.is-collapsed .stage-body {
+      display: none;
+    }
+
+    .detail-row {
+      margin-bottom: 12px;
+    }
+
+    .row-tag {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+    .row-tag-method {
+      background: #EFEAE0;
+      color: var(--ink);
+    }
+    .row-tag-check {
+      background: var(--bg-band);
+      color: var(--ink);
+    }
+    .stage-card[data-stage="0"] .row-tag-check { background: var(--s0-bg); color: var(--s0); }
+    .stage-card[data-stage="1"] .row-tag-check { background: var(--s1-bg); color: var(--s1); }
+    .stage-card[data-stage="2"] .row-tag-check { background: var(--s2-bg); color: var(--s2); }
+    .stage-card[data-stage="3"] .row-tag-check { background: var(--s3-bg); color: var(--s3); }
+    .stage-card[data-stage="4"] .row-tag-check { background: var(--s4-bg); color: var(--s4); }
+    .stage-card[data-stage="5"] .row-tag-check { background: var(--s5-bg); color: var(--s5); }
+
+    .detail-text {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.68;
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .dec-box {
+      border-radius: 12px;
+      padding: 12px 13px;
+      border: 1.5px solid transparent;
+    }
+    .dec-pass { background: var(--green-bg); border-color: var(--green-bd); }
+    .dec-amber { background: var(--amber-bg); border-color: var(--amber-bd); }
+    .dec-red { background: var(--red-bg); border-color: var(--red-bd); }
+
+    .dec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .dec-pass .dec-head { color: var(--green); }
+    .dec-amber .dec-head { color: var(--amber); }
+    .dec-red .dec-head { color: var(--red); }
+
+    .dec-route {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .dec-body {
+      margin: 0;
+      font-size: 14.2px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .flow-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 0;
+      color: var(--green);
+    }
+    .flow-line {
+      width: 2.5px;
+      height: 16px;
+      background: var(--green);
+      border-radius: 2px;
+    }
+    .flow-tip {
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 8px solid var(--green);
+    }
+
+    /* Final delivery bar */
+    .delivery-capsule {
+      margin-top: 4px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: var(--green);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.5;
+      box-shadow: 0 6px 18px rgba(28, 122, 74, 0.22);
+    }
+
+    /* Principles */
+    .principles-box {
+      background: var(--bg-band);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .principle-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .principle-item:first-child { padding-top: 0; }
+    .principle-item:last-child { padding-bottom: 0; border-bottom: none; }
+
+    .principle-lead {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--s1);
+      margin-bottom: 3px;
+    }
+
+    .principle-desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    /* Original Poster Button */
+    .poster-card {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .poster-meta {
+      flex: 1;
+      min-width: 180px;
+    }
+    .poster-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .poster-sub {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-top: 2px;
+    }
+
+    .poster-btn {
+      border: none;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(16, 20, 28, 0.94);
+      display: none;
+      flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+
+    .lb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+    }
+
+    .lb-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .lb-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lb-btn {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      min-height: 36px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lb-scroll {
+      flex: 1;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 10px calc(24px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+
+    .lb-img {
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      border-radius: 8px;
+      transition: width 180ms ease;
+      cursor: zoom-in;
+    }
+
+    .lb-img.zoomed {
+      width: 185%;
+      max-width: 1080px;
+      cursor: zoom-out;
+    }
+
+    footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Desktop / Tablet Enhancements */
+    @media (min-width: 760px) {
+      .container { width: min(880px, calc(100% - 48px)); }
+      .lens-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .decision-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stage-body { padding: 18px 20px; }
+      .stage-head { padding: 15px 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="hero container" id="top">
+    <div class="hero-accent"></div>
+    <div class="hero-eyebrow">WoO 45 1:1 临帖工程 · v6 工作流</div>
+    <h1>贝多芬变奏曲 · 创作与演奏全流程</h1>
+    <p class="hero-sub">极简客观硬底线 + 作曲 / 风格 / 演奏三组弹性金标准透镜闭环</p>
+    <div class="legend-row" aria-label="流转颜色图例">
+      <span class="legend-item legend-green"><span class="legend-dot"></span>绿线：通过往前走</span>
+      <span class="legend-item legend-amber"><span class="legend-dot"></span>橙线：微调后进下步</span>
+      <span class="legend-item legend-red"><span class="legend-dot"></span>红线：拦停或打回本关复听重渲</span>
+    </div>
+  </header>
+
+  <nav class="sticky-nav" aria-label="流程快速导航">
+    <div class="nav-scroll" id="navScroll">
+      <a class="nav-pill active" href="#overview" data-target="overview">全景速览</a>
+      <a class="nav-pill" href="#lenses" data-target="lenses">三透镜</a>
+      <a class="nav-pill" href="#stage-0" data-target="stage-0">0 临帖</a>
+      <a class="nav-pill" href="#stage-1" data-target="stage-1">1 校验</a>
+      <a class="nav-pill" href="#stage-2" data-target="stage-2">2 冷审</a>
+      <a class="nav-pill is-new" href="#stage-3" data-target="stage-3">3 演奏 ★</a>
+      <a class="nav-pill" href="#stage-4" data-target="stage-4">4 渲染</a>
+      <a class="nav-pill" href="#stage-5" data-target="stage-5">5 终审</a>
+      <a class="nav-pill" href="#principles" data-target="principles">四原则</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Section 1: One-screen Overview Map -->
+    <section class="section" id="overview">
+      <div class="section-head">
+        <h2 class="section-title">一屏全景流程图</h2>
+      </div>
+      <p class="section-note">点击任意一关，直接跳到下方详细说明。</p>
+      <div class="minimap">
+        <button class="mini-node" type="button" data-jump="stage-0">
+          <span class="mini-num" style="background:var(--s0)">0</span>
+          <span class="mini-main">
+            <span class="mini-phase">临帖立谱</span>
+            <span class="mini-sub">1:1 对标 WoO 45 原谱写出素颜总谱</span>
+          </span>
+          <span class="mini-branch branch-amber">橙 · 瘦身调谱</span>
+        </button>
+        <div class="mini-arrow" aria-hidden="true">↓</div>
+
+        <button class="mini-node" type="button" data-jump="stage-1">
+          <span class="mini-num" style="background:var(--s1)">1</span>
+          <span class="mini-main">
+            <span class="mini-phase">工程硬底线</span>
+            <span class="mini-sub">极简客观数值校验（只拦硬错）</span>
+          </span>
+          <span class="mini-branch branch-red">红 · 报错拦停</span>
+        </button>
+        <div class="mini-arrow" aria-hidden="true">↓</div>
+
+        <button class="mini-node" type="button" data-jump="stage-2">
+          <span class="mini-num" style="background:var(--s2)">2</span>
+          <span class="mini-main">
+            <span class="mini-phase">跨模型冷审</span>
+            <span class="mini-sub">Opus 5.5 声部排错 + 贝多芬风格盲测</span>
+          </span>
+          <span class="mini-branch branch-amber">橙 · 微调复验</span>
+        </button>
+        <div class="mini-arrow" aria-hidden="true">↓</div>
+
+        <button class="mini-node is-new" type="button" data-jump="stage-3">
+          <span class="mini-num" style="background:var(--s3)">3</span>
+          <span class="mini-main">
+            <span class="mini-phase">演奏塑形 <span class="lens-tag" style="background:var(--s3)">v6 新增</span></span>
+            <span class="mini-sub">干声演奏化（焦点/分层/动态）+ 干声实听安检</span>
+          </span>
+          <span class="mini-branch branch-red">红 · 调演奏复听</span>
+        </button>
+        <div class="mini-arrow" aria-hidden="true">↓</div>
+
+        <button class="mini-node" type="button" data-jump="stage-4">
+          <span class="mini-num" style="background:var(--s4)">4</span>
+          <span class="mini-main">
+            <span class="mini-phase">音乐厅渲染</span>
+            <span class="mini-sub">Lyria 4 指令解耦抽卡 + 声学健康门控</span>
+          </span>
+          <span class="mini-branch branch-red">红 · 重抽 / 切分轨</span>
+        </button>
+        <div class="mini-arrow" aria-hidden="true">↓</div>
+
+        <button class="mini-node" type="button" data-jump="stage-5">
+          <span class="mini-num" style="background:var(--s5)">5</span>
+          <span class="mini-main">
+            <span class="mini-phase">双透镜终审</span>
+            <span class="mini-sub">作曲 + 演奏双透镜盲听挑卡，对标大师录音</span>
+          </span>
+          <span class="mini-branch branch-red">红 · 重渲 / 先锁谱</span>
+        </button>
+        <div class="mini-arrow" aria-hidden="true">↓</div>
+
+        <div class="mini-delivery">最终交付：总谱 PDF + MusicXML/MIDI + 试听 MP3 → 实听拍板锁稿</div>
+      </div>
+    </section>
+
+    <!-- Section 2: Three Gold-Standard Lenses -->
+    <section class="section" id="lenses">
+      <div class="section-head">
+        <h2 class="section-title">三组弹性金标准透镜</h2>
+      </div>
+      <p class="section-note">只作启发与听后诊断，绝不自动一票否决。点任一张透镜卡，可高亮下方对应关卡。</p>
+
+      <div class="lens-grid">
+        <button class="lens-card" type="button" data-lens="comp" aria-pressed="false">
+          <div class="lens-top">
+            <span class="lens-name">作曲与曲式透镜</span>
+            <span class="lens-tag">已有</span>
+          </div>
+          <div class="lens-ref">Rosen · Caplin · 勋伯格 ｜ 对照 WoO 45 全套原谱</div>
+          <div class="lens-desc">单段专注单一织体与分工逻辑，守住降 A 大调 9/4 拍骨架，和声干净透明。</div>
+          <div class="lens-hint">点击高亮关联关卡（第 0、2、5 步）</div>
+        </button>
+
+        <button class="lens-card" type="button" data-lens="beethoven" aria-pressed="false">
+          <div class="lens-top">
+            <span class="lens-name">贝多芬学五指纹</span>
+            <span class="lens-tag">v5</span>
+          </div>
+          <div class="lens-ref">Lockwood · Kinderman ｜ 对照贝多芬 31 首变奏原谱</div>
+          <div class="lens-desc">单一动力引擎、弱拍突强与刀切突弱、硬朗拉弓筋骨、争辩式抢话、弱拍半音火花。</div>
+          <div class="lens-hint">点击高亮关联关卡（第 0、2、5 步）</div>
+        </button>
+
+        <button class="lens-card" type="button" data-lens="perf" aria-pressed="false">
+          <div class="lens-top">
+            <span class="lens-name">古典演奏五透镜</span>
+            <span class="lens-tag">v6 新增</span>
+          </div>
+          <div class="lens-ref">Rosenblum · Neuhaus · Clive Brown ｜ 标杆：巴伦博伊姆与杜普雷等</div>
+          <div class="lens-desc">焦点唯一与休止退让、钢琴纵向分层、大动态反差、句内微呼吸颗粒感、指令解耦。</div>
+          <div class="lens-hint">点击高亮关联关卡（第 3、4、5 步）</div>
+        </button>
+      </div>
+
+      <div class="filter-banner" id="filterBanner" role="status" aria-live="polite">
+        <span id="filterText"></span>
+        <button class="filter-clear" type="button" id="filterClear">显示全部</button>
+      </div>
+    </section>
+
+    <!-- Section 3: Stage-by-Stage Cards -->
+    <section class="section" id="stages">
+      <div class="section-head">
+        <h2 class="section-title">六步逐关详解</h2>
+        <div class="seg-toggle" role="tablist" aria-label="卡片展开模式">
+          <button class="seg-btn active" type="button" id="btnExpandAll" role="tab" aria-selected="true">全部展开</button>
+          <button class="seg-btn" type="button" id="btnCollapseAll" role="tab" aria-selected="false">全部收起</button>
+        </div>
+      </div>
+
+      <div class="stages-list">
+        <!-- Stage 0 -->
+        <article class="stage-card" id="stage-0" data-stage="0" data-lenses="comp,beethoven">
+          <button class="stage-head" type="button" aria-expanded="true">
+            <span class="stage-num">0</span>
+            <span class="stage-head-info">
+              <span class="stage-badges">
+                <span class="phase-pill">临帖立谱</span>
+                <span class="meta-badge">作曲 + 风格透镜</span>
+              </span>
+              <h3 class="stage-title">1:1 对标 WoO 45 原谱写实</h3>
+            </span>
+            <span class="stage-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="stage-body">
+            <div class="detail-row">
+              <span class="row-tag row-tag-method">方法</span>
+              <p class="detail-text">逐页对照贝多芬 WoO 45 对应变奏原谱，在降 A 大调 9/4 拍上用脚本写出单段素颜总谱。</p>
+            </div>
+            <div class="detail-row">
+              <span class="row-tag row-tag-check">看什么</span>
+              <p class="detail-text">紧扣本段单一织体与分工逻辑（不塞多余碎花），选定 2 到 3 条贝多芬学指纹，同步生成 PDF 总谱、MusicXML 与 MIDI。</p>
+            </div>
+            <div class="decision-grid">
+              <div class="dec-box dec-pass">
+                <div class="dec-head"><span>✓ 往前走（通过）</span><span class="dec-route">进入第 1 步</span></div>
+                <p class="dec-body">织体纯正、原曲血脉清晰，放行进入工程硬校验。</p>
+              </div>
+              <div class="dec-box dec-amber">
+                <div class="dec-head"><span>↻ 打回改谱</span><span class="dec-route">瘦身后进下步</span></div>
+                <p class="dec-body">若偏离对应段性格或塞入多余装饰，当场瘦身回素颜后再进校验。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="flow-connector" aria-hidden="true"><span class="flow-line"></span><span class="flow-tip"></span></div>
+
+        <!-- Stage 1 -->
+        <article class="stage-card" id="stage-1" data-stage="1" data-lenses="hard">
+          <button class="stage-head" type="button" aria-expanded="true">
+            <span class="stage-num">1</span>
+            <span class="stage-head-info">
+              <span class="stage-badges">
+                <span class="phase-pill">工程硬底线</span>
+                <span class="meta-badge">自动硬门控</span>
+              </span>
+              <h3 class="stage-title">极简客观数值校验</h3>
+            </span>
+            <span class="stage-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="stage-body">
+            <div class="detail-row">
+              <span class="row-tag row-tag-method">方法</span>
+              <p class="detail-text">程序自动核验乐谱与参考干声的客观工程指标（只拦无争议硬错，绝不夹带主观审美红线）。</p>
+            </div>
+            <div class="detail-row">
+              <span class="row-tag row-tag-check">看什么</span>
+              <p class="detail-text">弱起 3 拍与 9/4 拍小节时长准确、强拍和声无错音撞音、大提琴音域合法、WAV 不削波、左右声道平衡、无异常长死寂。</p>
+            </div>
+            <div class="decision-grid">
+              <div class="dec-box dec-pass">
+                <div class="dec-head"><span>✓ 往前走（通过）</span><span class="dec-route">进入第 2 步</span></div>
+                <p class="dec-body">客观工程指标零报错，放行进入跨模型冷审。</p>
+              </div>
+              <div class="dec-box dec-red">
+                <div class="dec-head"><span>✕ 报错拦停</span><span class="dec-route">直接修补</span></div>
+                <p class="dec-body">任一客观错误直接拦停修补，不带硬伤进入冷审和渲染。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="flow-connector" aria-hidden="true"><span class="flow-line"></span><span class="flow-tip"></span></div>
+
+        <!-- Stage 2 -->
+        <article class="stage-card" id="stage-2" data-stage="2" data-lenses="comp,beethoven">
+          <button class="stage-head" type="button" aria-expanded="true">
+            <span class="stage-num">2</span>
+            <span class="stage-head-info">
+              <span class="stage-badges">
+                <span class="phase-pill">跨模型冷审</span>
+                <span class="meta-badge">作曲透镜 · 盲测</span>
+              </span>
+              <h3 class="stage-title">Opus 5.5 声部排错与风格盲测</h3>
+            </span>
+            <span class="stage-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="stage-body">
+            <div class="detail-row">
+              <span class="row-tag row-tag-method">方法</span>
+              <p class="detail-text">空上下文独立读谱（只作启发与诊断、不设一票否决），对照古典声部法则与贝多芬学五指纹盲测。</p>
+            </div>
+            <div class="detail-row">
+              <span class="row-tag row-tag-check">看什么</span>
+              <p class="detail-text">平行五八度、导音与七音解决、低音骨相。必考风格盲测题：更像贝多芬还是沙龙小品，直指最不像贝多芬的两处。</p>
+            </div>
+            <div class="decision-grid">
+              <div class="dec-box dec-pass">
+                <div class="dec-head"><span>✓ 往前走（通过）</span><span class="dec-route">进入第 3 步</span></div>
+                <p class="dec-body">声部干净且古典筋骨立住，进入演奏塑形环节。</p>
+              </div>
+              <div class="dec-box dec-amber">
+                <div class="dec-head"><span>↻ 按需微调</span><span class="dec-route">复验后进下步</span></div>
+                <p class="dec-body">只采纳成立的声部硬伤与风格建议，改谱后复跑第 1 步硬校验。审美分歧留给实听拍板。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="flow-connector" aria-hidden="true"><span class="flow-line"></span><span class="flow-tip"></span></div>
+
+        <!-- Stage 3 (v6 NEW) -->
+        <article class="stage-card is-new" id="stage-3" data-stage="3" data-lenses="perf">
+          <button class="stage-head" type="button" aria-expanded="true">
+            <span class="stage-num">3</span>
+            <span class="stage-head-info">
+              <span class="stage-badges">
+                <span class="phase-pill">演奏塑形</span>
+                <span class="meta-badge">v6 新增 · 演奏五透镜</span>
+              </span>
+              <h3 class="stage-title">干声演奏化 + 干声实听安检</h3>
+            </span>
+            <span class="stage-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="stage-body">
+            <div class="detail-row">
+              <span class="row-tag row-tag-method">方法</span>
+              <p class="detail-text">把 MIDI 从「播谱机」升级为「演奏稿」，按古典演奏五透镜逐小节雕琢动态、分层与微呼吸，并实听干声。</p>
+            </div>
+            <div class="detail-row">
+              <span class="row-tag row-tag-check">看什么</span>
+              <p class="detail-text">焦点唯一（钢琴主唱时压弱大提琴、休止前先退让）、钢琴纵向分层（主旋律与伴奏拉开 18 到 25 档力度）、大动态跨度与连断颗粒感。</p>
+            </div>
+            <div class="decision-grid">
+              <div class="dec-box dec-pass">
+                <div class="dec-head"><span>✓ 往前走（通过）</span><span class="dec-route">进入第 4 步</span></div>
+                <p class="dec-body">干声已听出清晰主次与灵动起伏，放行进入音乐厅渲染。</p>
+              </div>
+              <div class="dec-box dec-red">
+                <div class="dec-head"><span>↻ 打回本关</span><span class="dec-route">调演奏复听</span></div>
+                <p class="dec-body">若干声偏平或大提琴抢戏，严禁破坏好谱，只在力度、纵向分层与时值呼吸层精调并复听。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="flow-connector" aria-hidden="true"><span class="flow-line"></span><span class="flow-tip"></span></div>
+
+        <!-- Stage 4 -->
+        <article class="stage-card" id="stage-4" data-stage="4" data-lenses="perf">
+          <button class="stage-head" type="button" aria-expanded="true">
+            <span class="stage-num">4</span>
+            <span class="stage-head-info">
+              <span class="stage-badges">
+                <span class="phase-pill">音乐厅渲染</span>
+                <span class="meta-badge">指令解耦 · 多卡抽样</span>
+              </span>
+              <h3 class="stage-title">Lyria 4 指令解耦抽卡 + 声学门控</h3>
+            </span>
+            <span class="stage-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="stage-body">
+            <div class="detail-row">
+              <span class="row-tag row-tag-method">方法</span>
+              <p class="detail-text">单轮输入演奏化干声多卡抽样（按段落性格选合奏直出或分轨精控），再由声学门控自动核验。</p>
+            </div>
+            <div class="detail-row">
+              <span class="row-tag row-tag-check">看什么</span>
+              <p class="detail-text">指令拆开「音符忠实不乱加花」与「触键灵动有层次」，门控严查零吞音、无中途断流、时长对齐。</p>
+            </div>
+            <div class="decision-grid">
+              <div class="dec-box dec-pass">
+                <div class="dec-head"><span>✓ 往前走（通过）</span><span class="dec-route">进入第 5 步</span></div>
+                <p class="dec-body">多张候选卡通过声学门控，进入成品双透镜实听挑卡。</p>
+              </div>
+              <div class="dec-box dec-red">
+                <div class="dec-head"><span>↻ 打回本关</span><span class="dec-route">重抽或切分轨</span></div>
+                <p class="dec-body">吞音、乱加花或断流自动重抽。若合奏直出主次失控，切分轨混音压低伴奏轨。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="flow-connector" aria-hidden="true"><span class="flow-line"></span><span class="flow-tip"></span></div>
+
+        <!-- Stage 5 -->
+        <article class="stage-card" id="stage-5" data-stage="5" data-lenses="comp,beethoven,perf">
+          <button class="stage-head" type="button" aria-expanded="true">
+            <span class="stage-num">5</span>
+            <span class="stage-head-info">
+              <span class="stage-badges">
+                <span class="phase-pill">双透镜终审</span>
+                <span class="meta-badge">耳听为实 · 大师标杆</span>
+              </span>
+              <h3 class="stage-title">成品盲听挑卡（作曲 + 演奏）</h3>
+            </span>
+            <span class="stage-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="stage-body">
+            <div class="detail-row">
+              <span class="row-tag row-tag-method">方法</span>
+              <p class="detail-text">逐首实听候选音乐厅成品，用「贝多芬风格指纹 + 古典演奏五透镜」对照巴伦博伊姆与杜普雷等标杆择优。</p>
+            </div>
+            <div class="detail-row">
+              <span class="row-tag row-tag-check">看什么</span>
+              <p class="detail-text">第一听觉焦点是否清晰、休止过渡是否自然、钢琴是否灵动有强弱层次、是否保有古典筋骨与自然厅堂呼吸。</p>
+            </div>
+            <div class="decision-grid">
+              <div class="dec-box dec-pass">
+                <div class="dec-head"><span>✓ 往前走（通过）</span><span class="dec-route">定稿交付</span></div>
+                <p class="dec-body">选定最佳卡，同步发出五线谱 PDF、MusicXML/MIDI 与试听 MP3，实听拍板锁稿。</p>
+              </div>
+              <div class="dec-box dec-red">
+                <div class="dec-head"><span>↻ 精调重渲 / 先锁谱</span><span class="dec-route">保谱调演</span></div>
+                <p class="dec-body">不毁已验证谱面，只调演奏动态、提示词或分轨比例重渲。若已够验谱质量，可先锁谱留待终版统一精修。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="flow-connector" aria-hidden="true"><span class="flow-line"></span><span class="flow-tip"></span></div>
+
+        <div class="delivery-capsule">
+          最终交付：总谱 PDF + MusicXML/MIDI + 试听 MP3 → 实听拍板锁稿
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Four Core Principles -->
+    <section class="section" id="principles">
+      <div class="section-head">
+        <h2 class="section-title">这套 v6 流程的四条核心防呆设计</h2>
+      </div>
+      <div class="principles-box">
+        <div class="principle-item">
+          <div class="principle-lead">1. 极简硬底线 + 弹性三透镜</div>
+          <p class="principle-desc">只有客观物理与工程故障一票否决，作曲、风格与演奏金标准只作启发和听后诊断，最终由真实听感拍板。</p>
+        </div>
+        <div class="principle-item">
+          <div class="principle-lead">2. 作曲与演奏严格分层</div>
+          <p class="principle-desc">第 3 步起把「写对谱」和「演灵动」拆开，调平衡、纵向分层与呼吸时绝不破坏已过关的好谱面。</p>
+        </div>
+        <div class="principle-item">
+          <div class="principle-lead">3. 越靠前越省算力</div>
+          <p class="principle-desc">干声阶段就把大提琴抢戏、钢琴偏平拦下来，不指望 AI 渲染凭空救活扁平干声。</p>
+        </div>
+        <div class="principle-item">
+          <div class="principle-lead">4. 锁谱与终版母带分离</div>
+          <p class="principle-desc">单段试听足以验谱即可果断锁稿推进下一变奏，12 首全锁后再统一做全曲演奏平衡与母带精修。</p>
+        </div>
+      </div>
+
+      <div class="poster-card">
+        <div class="poster-meta">
+          <div class="poster-title">原版高清一图流海报</div>
+          <div class="poster-sub">如需对照原版竖版全图，可点此打开支持 2× 缩放查看</div>
+        </div>
+        <button class="poster-btn" type="button" id="openPosterBtn">查看原版全景图</button>
+      </div>
+    </section>
+
+    <footer>贝多芬变奏曲 · v6 创作与演奏全流程（移动与桌面双端适配版）</footer>
+  </main>
+
+  <!-- Full-screen Lightbox for original diagram -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="原版全景图预览">
+    <div class="lb-bar">
+      <span class="lb-title">原版高清全图（点图片切换 1× / 2×）</span>
+      <div class="lb-actions">
+        <button class="lb-btn" type="button" id="lbZoomBtn">放大 2×</button>
+        <button class="lb-btn" type="button" id="lbCloseBtn">关闭</button>
+      </div>
+    </div>
+    <div class="lb-scroll" id="lbScroll">
+      <img class="lb-img" id="lbImg" src="assets/workflow_v6_full.webp" alt="贝多芬变奏曲 v6 创作与演奏全流程图原版全景海报" loading="lazy" decoding="async" />
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Reading progress bar
+      const progressBar = document.getElementById('progressBar');
+      window.addEventListener('scroll', () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressBar && max > 0) {
+          progressBar.style.width = `${Math.min(100, Math.max(0, (window.scrollY / max) * 100))}%`;
+        }
+      }, { passive: true });
+
+      // 2. Mini-map jump + highlight
+      document.querySelectorAll('[data-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-jump');
+          const el = document.getElementById(targetId);
+          if (!el) return;
+          el.classList.remove('is-collapsed');
+          const head = el.querySelector('.stage-head');
+          if (head) head.setAttribute('aria-expanded', 'true');
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          el.classList.add('is-pulse');
+          setTimeout(() => el.classList.remove('is-pulse'), 1300);
+        });
+      });
+
+      // 3. Per-card collapse/expand + Expand All / Collapse All
+      const stageCards = Array.from(document.querySelectorAll('.stage-card'));
+      stageCards.forEach((card) => {
+        const head = card.querySelector('.stage-head');
+        if (!head) return;
+        head.addEventListener('click', () => {
+          const collapsed = card.classList.toggle('is-collapsed');
+          head.setAttribute('aria-expanded', String(!collapsed));
+          syncToggleButtons();
+        });
+      });
+
+      const btnExpandAll = document.getElementById('btnExpandAll');
+      const btnCollapseAll = document.getElementById('btnCollapseAll');
+
+      function syncToggleButtons() {
+        const allCollapsed = stageCards.every((c) => c.classList.contains('is-collapsed'));
+        const allExpanded = stageCards.every((c) => !c.classList.contains('is-collapsed'));
+        btnExpandAll?.classList.toggle('active', allExpanded);
+        btnCollapseAll?.classList.toggle('active', allCollapsed);
+        btnExpandAll?.setAttribute('aria-selected', String(allExpanded));
+        btnCollapseAll?.setAttribute('aria-selected', String(allCollapsed));
+      }
+
+      btnExpandAll?.addEventListener('click', () => {
+        stageCards.forEach((c) => {
+          c.classList.remove('is-collapsed');
+          c.querySelector('.stage-head')?.setAttribute('aria-expanded', 'true');
+        });
+        syncToggleButtons();
+      });
+
+      btnCollapseAll?.addEventListener('click', () => {
+        stageCards.forEach((c) => {
+          c.classList.add('is-collapsed');
+          c.querySelector('.stage-head')?.setAttribute('aria-expanded', 'false');
+        });
+        syncToggleButtons();
+      });
+
+      // 4. Interactive Lens Spotlight Filter
+      const lensCards = Array.from(document.querySelectorAll('.lens-card'));
+      const filterBanner = document.getElementById('filterBanner');
+      const filterText = document.getElementById('filterText');
+      const filterClear = document.getElementById('filterClear');
+      const lensNames = {
+        comp: '作曲与曲式透镜（第 0、2、5 步）',
+        beethoven: '贝多芬学五指纹（第 0、2、5 步）',
+        perf: '古典演奏五透镜 · v6 新增（第 3、4、5 步）',
+      };
+      let activeLens = null;
+
+      function applyLensFilter(lensKey) {
+        activeLens = activeLens === lensKey ? null : lensKey;
+        lensCards.forEach((card) => {
+          const match = card.getAttribute('data-lens') === activeLens;
+          card.classList.toggle('is-selected', match);
+          card.setAttribute('aria-pressed', String(match));
+        });
+
+        stageCards.forEach((card) => {
+          if (!activeLens) {
+            card.classList.remove('is-dimmed');
+            return;
+          }
+          const lenses = (card.getAttribute('data-lenses') || '').split(',');
+          const match = lenses.includes(activeLens);
+          card.classList.toggle('is-dimmed', !match);
+          if (match) {
+            card.classList.remove('is-collapsed');
+            card.querySelector('.stage-head')?.setAttribute('aria-expanded', 'true');
+          }
+        });
+
+        if (activeLens && filterBanner && filterText) {
+          filterText.textContent = `已高亮：${lensNames[activeLens] || activeLens}`;
+          filterBanner.classList.add('visible');
+        } else if (filterBanner) {
+          filterBanner.classList.remove('visible');
+        }
+        syncToggleButtons();
+      }
+
+      lensCards.forEach((card) => {
+        card.addEventListener('click', () => applyLensFilter(card.getAttribute('data-lens')));
+      });
+      filterClear?.addEventListener('click', () => applyLensFilter(activeLens));
+
+      // 5. Sticky Nav Active Sync on Scroll
+      const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+      const navScroll = document.getElementById('navScroll');
+      const trackedIds = navPills.map((p) => p.getAttribute('data-target')).filter(Boolean);
+      const trackedEls = trackedIds.map((id) => document.getElementById(id)).filter(Boolean);
+
+      if ('IntersectionObserver' in window && trackedEls.length) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            navPills.forEach((pill) => {
+              const isAct = pill.getAttribute('data-target') === id;
+              pill.classList.toggle('active', isAct);
+              if (isAct && navScroll) {
+                const left = pill.offsetLeft - navScroll.clientWidth / 2 + pill.clientWidth / 2;
+                navScroll.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+              }
+            });
+          });
+        }, { rootMargin: '-18% 0px -68% 0px', threshold: 0.01 });
+
+        trackedEls.forEach((el) => io.observe(el));
+      }
+
+      // 6. Full-screen Poster Lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbZoomBtn = document.getElementById('lbZoomBtn');
+      const lbCloseBtn = document.getElementById('lbCloseBtn');
+      const openPosterBtn = document.getElementById('openPosterBtn');
+
+      function setZoom(zoomed) {
+        if (!lbImg || !lbZoomBtn) return;
+        lbImg.classList.toggle('zoomed', zoomed);
+        lbZoomBtn.textContent = zoomed ? '还原 1×' : '放大 2×';
+      }
+
+      function openLightbox() {
+        if (!lightbox) return;
+        setZoom(false);
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      openPosterBtn?.addEventListener('click', openLightbox);
+      lbCloseBtn?.addEventListener('click', closeLightbox);
+      lbZoomBtn?.addEventListener('click', () => setZoom(!lbImg?.classList.contains('zoomed')));
+      lbImg?.addEventListener('click', () => setZoom(!lbImg.classList.contains('zoomed')));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox?.classList.contains('open')) closeLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>
