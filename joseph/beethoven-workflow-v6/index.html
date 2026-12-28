@@ -1221,36 +1221,36 @@
 
         <div class="flow-connector" aria-hidden="true"><span class="flow-line"></span><span class="flow-tip"></span></div>
 
-        <!-- Stage 5 (v6.1 NEW) -->
+        <!-- Stage 5 (v6.2 Two-Pass Upgraded) -->
         <article class="stage-card is-new" id="stage-5" data-stage="5" data-lenses="comp,perf">
           <button class="stage-head" type="button" aria-expanded="true">
             <span class="stage-num">5</span>
             <span class="stage-head-info">
               <span class="stage-badges">
                 <span class="phase-pill">忠实度核查</span>
-                <span class="meta-badge" style="background:var(--s5);border-color:var(--s5);color:#fff;">v6.1 新增 · 看谱 + 干湿排雷</span>
+                <span class="meta-badge" style="background:var(--s5);border-color:var(--s5);color:#fff;">v6.2 两轮显微 · 防同和弦加花</span>
               </span>
-              <h3 class="stage-title">干湿对齐 + 谱面忠实度独立核查（只查跑谱）</h3>
+              <h3 class="stage-title">双频段干湿扫描 + 逐段显微忠实度核查（只查跑谱）</h3>
             </span>
             <span class="stage-chevron" aria-hidden="true">▼</span>
           </button>
           <div class="stage-body">
             <div class="detail-row">
               <span class="row-tag row-tag-method">方法</span>
-              <p class="detail-text">运行 stage5-fidelity：先由脚本计算干声与各渲染卡的逐小节 Chroma 音高轮廓相似度、局部时间漂移与音量异常，再派独立只读 Gemini 同时听干湿音频并核对总谱，专门排雷。</p>
+              <p class="detail-text">运行 stage5-fidelity：先做双频段客观扫描（全频 Chroma 轮廓 + 82–440Hz 不折叠半音大提琴频段 1.5 秒滑窗，专抓同和弦内偷偷移动/加花），再执行两轮独立只读 Gemini 核查：第一轮整曲粗筛淘汰明显事故，第二轮对过关候选卡切出约 6.5 秒（约 2 小节）干湿对齐切片，逐对显微复核大提琴与钢琴。</p>
             </div>
             <div class="detail-row">
               <span class="row-tag row-tag-check">看什么</span>
-              <p class="detail-text">只查忠实度、绝不评音色美丑：逐小节揪出有没有错音、漏音、私自加厚和弦、多余装饰加花、休止串音或明显节奏漂移。</p>
+              <p class="detail-text">只查忠实度、绝不评音色美丑：逐拍核查有无错音、漏音、把长音偷偷改成移动音、私自加厚和弦、多余装饰加花、休止串音或明显节奏漂移。</p>
             </div>
             <div class="decision-grid">
               <div class="dec-box dec-pass">
-                <div class="dec-head"><span>✓ 往前走（保真过关）</span><span class="dec-route">进入第 6 步</span></div>
-                <p class="dec-body">确认忠实原谱、无跑谱幻觉的候选卡，放行进入不看谱盲听选冠。</p>
+                <div class="dec-head"><span>✓ 往前走（两轮保真过关）</span><span class="dec-route">进入第 6 步</span></div>
+                <p class="dec-body">整曲与逐段显微复核均确认零改谱、零加花的候选卡，放行进入不看谱盲听选冠。</p>
               </div>
               <div class="dec-box dec-red">
                 <div class="dec-head"><span>✕ 淘汰跑谱废片</span><span class="dec-route">绝不混进盲听</span></div>
-                <p class="dec-body">哪怕加花听起来“挺顺耳”，只要跑谱即直接淘汰；若全部淘汰则回第 4 步调提示词重抽。</p>
+                <p class="dec-body">哪怕同和弦加花听起来“挺顺耳”，只要违背原谱与干声即直接淘汰；若全部淘汰则回第 4 步调提示词重抽。</p>
               </div>
             </div>
           </div>
