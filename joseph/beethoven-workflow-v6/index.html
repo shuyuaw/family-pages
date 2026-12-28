@@ -34,7 +34,8 @@
       --s2: #1D6E6B; --s2-bg: #E8F5F4; --s2-bd: #B9DFDD;
       --s3: #B56712; --s3-bg: #FEF4E6; --s3-bd: #EBC899;
       --s4: #6A468F; --s4-bg: #F4EEFA; --s4-bd: #D5C1EB;
-      --s5: #7E3A64; --s5-bg: #F9EDF4; --s5-bd: #E6C1D8;
+      --s5: #A63A50; --s5-bg: #FCEEF1; --s5-bd: #EBC0C9;
+      --s6: #7E3A64; --s6-bg: #F9EDF4; --s6-bd: #E6C1D8;
 
       --radius: 16px;
       --radius-sm: 11px;
@@ -504,7 +505,8 @@
     .stage-card[data-stage="2"] .stage-head { background: var(--s2-bg); }
     .stage-card[data-stage="3"] .stage-head { background: var(--s3-bg); border-bottom-color: var(--s3-bd); }
     .stage-card[data-stage="4"] .stage-head { background: var(--s4-bg); }
-    .stage-card[data-stage="5"] .stage-head { background: var(--s5-bg); }
+    .stage-card[data-stage="5"] .stage-head { background: var(--s5-bg); border-bottom-color: var(--s5-bd); }
+    .stage-card[data-stage="6"] .stage-head { background: var(--s6-bg); }
 
     .stage-num {
       width: 32px;
@@ -525,6 +527,7 @@
     .stage-card[data-stage="3"] .stage-num, .stage-card[data-stage="3"] .phase-pill { background: var(--s3); }
     .stage-card[data-stage="4"] .stage-num, .stage-card[data-stage="4"] .phase-pill { background: var(--s4); }
     .stage-card[data-stage="5"] .stage-num, .stage-card[data-stage="5"] .phase-pill { background: var(--s5); }
+    .stage-card[data-stage="6"] .stage-num, .stage-card[data-stage="6"] .phase-pill { background: var(--s6); }
 
     .stage-head-info {
       flex: 1;
@@ -870,9 +873,9 @@
 
   <header class="hero container" id="top">
     <div class="hero-accent"></div>
-    <div class="hero-eyebrow">WoO 45 1:1 临帖工程 · v6 工作流</div>
+    <div class="hero-eyebrow">WoO 45 1:1 临帖工程 · v6.1 工作流</div>
     <h1>贝多芬变奏曲 · 创作与演奏全流程</h1>
-    <p class="hero-sub">极简客观硬底线 + 作曲 / 风格 / 演奏三组弹性金标准透镜闭环</p>
+    <p class="hero-sub">极简客观硬底线 + 3+3+3 原著参照系 + 渲染后「先查跑谱、再盲听」双轨核验</p>
     <div class="legend-row" aria-label="流转颜色图例">
       <span class="legend-item legend-green"><span class="legend-dot"></span>绿线：通过往前走</span>
       <span class="legend-item legend-amber"><span class="legend-dot"></span>橙线：微调后进下步</span>
@@ -887,9 +890,10 @@
       <a class="nav-pill" href="#stage-0" data-target="stage-0">0 临帖</a>
       <a class="nav-pill" href="#stage-1" data-target="stage-1">1 校验</a>
       <a class="nav-pill" href="#stage-2" data-target="stage-2">2 冷审</a>
-      <a class="nav-pill is-new" href="#stage-3" data-target="stage-3">3 演奏 ★</a>
+      <a class="nav-pill" href="#stage-3" data-target="stage-3">3 演奏</a>
       <a class="nav-pill" href="#stage-4" data-target="stage-4">4 渲染</a>
-      <a class="nav-pill" href="#stage-5" data-target="stage-5">5 终审</a>
+      <a class="nav-pill is-new" href="#stage-5" data-target="stage-5">5 忠实度 ★</a>
+      <a class="nav-pill" href="#stage-6" data-target="stage-6">6 盲听</a>
       <a class="nav-pill" href="#principles" data-target="principles">四原则</a>
     </div>
   </nav>
@@ -932,11 +936,11 @@
         </button>
         <div class="mini-arrow" aria-hidden="true">↓</div>
 
-        <button class="mini-node is-new" type="button" data-jump="stage-3">
+        <button class="mini-node" type="button" data-jump="stage-3">
           <span class="mini-num" style="background:var(--s3)">3</span>
           <span class="mini-main">
-            <span class="mini-phase">演奏塑形 <span class="lens-tag" style="background:var(--s3)">v6 新增</span></span>
-            <span class="mini-sub">MIDI 力度分层量化体检 + 空上下文 Gemini 干声盲听</span>
+            <span class="mini-phase">演奏塑形</span>
+            <span class="mini-sub">适中动态 MIDI 演奏化 + 量化体检与可选无引导干声盲听</span>
           </span>
           <span class="mini-branch branch-red">红 · 调演奏复听</span>
         </button>
@@ -946,23 +950,33 @@
           <span class="mini-num" style="background:var(--s4)">4</span>
           <span class="mini-main">
             <span class="mini-phase">音乐厅渲染</span>
-            <span class="mini-sub">Lyria 4 指令解耦抽卡 + 声学硬门控与动态测算</span>
+            <span class="mini-sub">Lyria 4 合奏直出抽卡 + 声学硬门控</span>
           </span>
-          <span class="mini-branch branch-red">红 · 重抽 / 切分轨</span>
+          <span class="mini-branch branch-red">红 · 重抽候选卡</span>
         </button>
         <div class="mini-arrow" aria-hidden="true">↓</div>
 
-        <button class="mini-node" type="button" data-jump="stage-5">
+        <button class="mini-node is-new" type="button" data-jump="stage-5">
           <span class="mini-num" style="background:var(--s5)">5</span>
           <span class="mini-main">
-            <span class="mini-phase">双透镜终审</span>
-            <span class="mini-sub">空上下文独立 Gemini 匿名 A/B 盲听 + 客观动态辅助</span>
+            <span class="mini-phase">忠实度核查 <span class="lens-tag" style="background:var(--s5)">v6.1 新增</span></span>
+            <span class="mini-sub">干湿 Chroma 对齐 + 独立 Gemini 看谱核查跑谱与加花</span>
+          </span>
+          <span class="mini-branch branch-red">红 · 淘汰跑谱卡</span>
+        </button>
+        <div class="mini-arrow" aria-hidden="true">↓</div>
+
+        <button class="mini-node" type="button" data-jump="stage-6">
+          <span class="mini-num" style="background:var(--s6)">6</span>
+          <span class="mini-main">
+            <span class="mini-phase">不看谱盲听</span>
+            <span class="mini-sub">只收保真卡 · 空上下文独立 Gemini 无引导匿名盲听选冠</span>
           </span>
           <span class="mini-branch branch-red">红 · 重渲 / 先锁谱</span>
         </button>
         <div class="mini-arrow" aria-hidden="true">↓</div>
 
-        <div class="mini-delivery">最终交付：总谱 PDF + MusicXML/MIDI + 试听 MP3 → 实听拍板锁稿</div>
+        <div class="mini-delivery">最终交付：静态谱面 MP4 视频 + 总谱文件 → 实听拍板锁稿</div>
       </div>
     </section>
 
@@ -979,9 +993,9 @@
             <span class="lens-name">作曲与曲式透镜</span>
             <span class="lens-tag">已有</span>
           </div>
-          <div class="lens-ref">Rosen · Caplin · 勋伯格 ｜ 对照 WoO 45 全套原谱</div>
+          <div class="lens-ref">Schoenberg · Aldwell &amp; Schachter · Kent Kennan</div>
           <div class="lens-desc">单段专注单一织体与分工逻辑，守住降 A 大调 9/4 拍骨架，和声干净透明。</div>
-          <div class="lens-hint">点击高亮关联关卡（第 0、2、5 步）</div>
+          <div class="lens-hint">点击高亮关联关卡（第 0、2、5、6 步）</div>
         </button>
 
         <button class="lens-card" type="button" data-lens="beethoven" aria-pressed="false">
@@ -989,19 +1003,19 @@
             <span class="lens-name">贝多芬学五指纹</span>
             <span class="lens-tag">v5</span>
           </div>
-          <div class="lens-ref">Lockwood · Kinderman ｜ 对照贝多芬 31 首变奏原谱</div>
+          <div class="lens-ref">Rosen · Lockwood · Hatten ｜ 对照 WoO 45 / Op. 66 / WoO 46 原谱</div>
           <div class="lens-desc">单一动力引擎、弱拍突强与刀切突弱、硬朗拉弓筋骨、争辩式抢话、弱拍半音火花。</div>
-          <div class="lens-hint">点击高亮关联关卡（第 0、2、5 步）</div>
+          <div class="lens-hint">点击高亮关联关卡（第 0、2、6 步）</div>
         </button>
 
         <button class="lens-card" type="button" data-lens="perf" aria-pressed="false">
           <div class="lens-top">
             <span class="lens-name">古典演奏五透镜</span>
-            <span class="lens-tag">v6 新增</span>
+            <span class="lens-tag">v6</span>
           </div>
-          <div class="lens-ref">Rosenblum · Neuhaus · Clive Brown ｜ 标杆：巴伦博伊姆与杜普雷等</div>
+          <div class="lens-ref">Rosenblum · Blum（卡萨尔斯）· Clive Brown ｜ 标杆：巴伦博伊姆/杜普雷、里赫特/罗斯特罗波维奇</div>
           <div class="lens-desc">焦点唯一与休止退让、钢琴纵向分层、大动态反差、句内微呼吸颗粒感、指令解耦。</div>
-          <div class="lens-hint">点击高亮关联关卡（第 3、4、5 步）</div>
+          <div class="lens-hint">点击高亮关联关卡（第 3、4、5、6 步）</div>
         </button>
       </div>
 
@@ -1014,7 +1028,7 @@
     <!-- Section 3: Stage-by-Stage Cards -->
     <section class="section" id="stages">
       <div class="section-head">
-        <h2 class="section-title">六步逐关详解</h2>
+        <h2 class="section-title">七步逐关详解</h2>
         <div class="seg-toggle" role="tablist" aria-label="卡片展开模式">
           <button class="seg-btn active" type="button" id="btnExpandAll" role="tab" aria-selected="true">全部展开</button>
           <button class="seg-btn" type="button" id="btnCollapseAll" role="tab" aria-selected="false">全部收起</button>
@@ -1103,29 +1117,29 @@
             <span class="stage-head-info">
               <span class="stage-badges">
                 <span class="phase-pill">跨模型冷审</span>
-                <span class="meta-badge">Opus 审谱 · 不碰音频</span>
+                <span class="meta-badge">3+3 纯原著书单 · 不碰音频</span>
               </span>
-              <h3 class="stage-title">Opus 5.5 盲读总谱排错与风格盲测</h3>
+              <h3 class="stage-title">Opus 5.5 无框开放式符号冷审</h3>
             </span>
             <span class="stage-chevron" aria-hidden="true">▼</span>
           </button>
           <div class="stage-body">
             <div class="detail-row">
               <span class="row-tag row-tag-method">方法</span>
-              <p class="detail-text">运行可执行脚本 stage2-opus-score：Opus 5.5 空上下文独立读符号总谱文本（只审谱面逻辑、不碰音频，不设一票否决），对照古典声部法则与贝多芬学五指纹盲测。</p>
+              <p class="detail-text">运行 stage2-opus-score：Opus 5.5 空上下文只读匿名符号总谱文本（绝不碰音频，绝不喂预设条框或五指纹清单，只给 A 组 3 本 + B 组 3 本原著参照系）。</p>
             </div>
             <div class="detail-row">
               <span class="row-tag row-tag-check">看什么</span>
-              <p class="detail-text">平行五八度、导音与七音解决、低音骨相。必考风格盲测题：更像贝多芬还是沙龙小品，直指最不像贝多芬的两处。</p>
+              <p class="detail-text">完全开放式挑刺：让审谱员独立揪出最突出的声部进行、对位节奏独立性、曲式结构与风格短板，明确区分技法硬伤与审美取舍。</p>
             </div>
             <div class="decision-grid">
               <div class="dec-box dec-pass">
                 <div class="dec-head"><span>✓ 往前走（通过）</span><span class="dec-route">进入第 3 步</span></div>
-                <p class="dec-body">声部干净且古典筋骨立住，进入演奏塑形环节。</p>
+                <p class="dec-body">声部干净、对位独立且古典筋骨立住，进入演奏塑形环节。</p>
               </div>
               <div class="dec-box dec-amber">
                 <div class="dec-head"><span>↻ 按需微调</span><span class="dec-route">复验后进下步</span></div>
-                <p class="dec-body">只采纳成立的声部硬伤与风格建议，改谱后复跑第 1 步硬校验。审美分歧留给实听拍板。</p>
+                <p class="dec-body">只采纳成立的声部与结构短板，改谱后复跑第 1 步硬校验。审美分歧留给实听拍板。</p>
               </div>
             </div>
           </div>
@@ -1133,14 +1147,14 @@
 
         <div class="flow-connector" aria-hidden="true"><span class="flow-line"></span><span class="flow-tip"></span></div>
 
-        <!-- Stage 3 (v6 NEW) -->
-        <article class="stage-card is-new" id="stage-3" data-stage="3" data-lenses="perf">
+        <!-- Stage 3 -->
+        <article class="stage-card" id="stage-3" data-stage="3" data-lenses="perf">
           <button class="stage-head" type="button" aria-expanded="true">
             <span class="stage-num">3</span>
             <span class="stage-head-info">
               <span class="stage-badges">
                 <span class="phase-pill">演奏塑形</span>
-                <span class="meta-badge">v6 新增 · 量化 + 盲听</span>
+                <span class="meta-badge">量化体检 + 无引导干声盲听</span>
               </span>
               <h3 class="stage-title">MIDI 演奏化 + 量化体检与盲听安检</h3>
             </span>
@@ -1149,20 +1163,20 @@
           <div class="stage-body">
             <div class="detail-row">
               <span class="row-tag row-tag-method">方法</span>
-              <p class="detail-text">运行 stage3-perf-audit：生产端把 MIDI 从「播谱机」升级为「演奏稿」，自动量化钢琴纵向分层力度差、大提琴与钢琴力度差和 200ms 动态跨度。如需干声盲听，则对匿名拷贝启动无引导空上下文 Gemini（仅给经典演奏原著参照系，不剧透预期主声部与自查清单）。</p>
+              <p class="detail-text">运行 stage3-perf-audit：把 MIDI 塑形为适中自然的演奏稿（合奏直出忌极端力度压差，防 Lyria 4 丢失音高引导跑谱），自动量化纵向分层与动态跨度；如需干声盲听，对匿名拷贝启动仅给 C 组 3 本原著的无引导 Gemini。</p>
             </div>
             <div class="detail-row">
               <span class="row-tag row-tag-check">看什么</span>
-              <p class="detail-text">焦点唯一（钢琴主唱时压弱大提琴、休止前先退让）、钢琴纵向分层（主旋律与伴奏拉开 18 到 25 档力度）、大动态跨度与连断颗粒感。</p>
+              <p class="detail-text">钢琴纵向分层、合理强弱弧线、古典倚音连奏叠入与跳音自然呼吸，确保喂给音乐厅渲染的干声清晰有乐感。</p>
             </div>
             <div class="decision-grid">
               <div class="dec-box dec-pass">
                 <div class="dec-head"><span>✓ 往前走（通过）</span><span class="dec-route">进入第 4 步</span></div>
-                <p class="dec-body">干声已听出清晰主次与灵动起伏，放行进入音乐厅渲染。</p>
+                <p class="dec-body">干声主次清晰且乐句自然流畅，放行进入音乐厅渲染。</p>
               </div>
               <div class="dec-box dec-red">
                 <div class="dec-head"><span>↻ 打回本关</span><span class="dec-route">调演奏复听</span></div>
-                <p class="dec-body">若干声偏平或大提琴抢戏，严禁破坏好谱，只在力度、纵向分层与时值呼吸层精调并复听。</p>
+                <p class="dec-body">若干声偏平或触键机械，严禁破坏好谱，只在力度、纵向分层与时值呼吸层精调并复听。</p>
               </div>
             </div>
           </div>
@@ -1177,29 +1191,29 @@
             <span class="stage-head-info">
               <span class="stage-badges">
                 <span class="phase-pill">音乐厅渲染</span>
-                <span class="meta-badge">指令解耦 · 多卡抽样</span>
+                <span class="meta-badge">合奏直出 · 指令解耦</span>
               </span>
-              <h3 class="stage-title">Lyria 4 指令解耦抽卡 + 声学门控</h3>
+              <h3 class="stage-title">Lyria 4 合奏直出多卡抽样 + 声学门控</h3>
             </span>
             <span class="stage-chevron" aria-hidden="true">▼</span>
           </button>
           <div class="stage-body">
             <div class="detail-row">
               <span class="row-tag row-tag-method">方法</span>
-              <p class="detail-text">单轮输入演奏化干声多卡抽样（按段落性格选合奏直出或分轨精控），再由声学门控自动核验。</p>
+              <p class="detail-text">单轮输入适中动态干声多卡抽样（二重奏统一走合奏直出，纯独奏走单轨直出，不再做分轨硬拼），再由声学硬门控核验基础工程健康。</p>
             </div>
             <div class="detail-row">
               <span class="row-tag row-tag-check">看什么</span>
-              <p class="detail-text">指令拆开「音符忠实不乱加花」与「触键灵动有层次」，门控严查零吞音、无中途断流、时长对齐。</p>
+              <p class="detail-text">指令拆开「忠实原谱不乱加音」与「触键灵动有层次」，门控严查零吞音、无削波、无中途断流、时长比例正常。</p>
             </div>
             <div class="decision-grid">
               <div class="dec-box dec-pass">
                 <div class="dec-head"><span>✓ 往前走（通过）</span><span class="dec-route">进入第 5 步</span></div>
-                <p class="dec-body">多张候选卡通过声学门控，进入成品双透镜实听挑卡。</p>
+                <p class="dec-body">多张候选卡通过声学门控，送入独立谱面忠实度核查。</p>
               </div>
               <div class="dec-box dec-red">
-                <div class="dec-head"><span>↻ 打回本关</span><span class="dec-route">重抽或切分轨</span></div>
-                <p class="dec-body">吞音、乱加花或断流自动重抽。若合奏直出主次失控，切分轨混音压低伴奏轨。</p>
+                <div class="dec-head"><span>↻ 打回本关</span><span class="dec-route">重抽候选卡</span></div>
+                <p class="dec-body">吞音、断流或时长异常自动重抽，不带工程硬伤进入忠实度核查。</p>
               </div>
             </div>
           </div>
@@ -1207,36 +1221,73 @@
 
         <div class="flow-connector" aria-hidden="true"><span class="flow-line"></span><span class="flow-tip"></span></div>
 
-        <!-- Stage 5 -->
-        <article class="stage-card" id="stage-5" data-stage="5" data-lenses="comp,beethoven,perf">
+        <!-- Stage 5 (v6.1 NEW) -->
+        <article class="stage-card is-new" id="stage-5" data-stage="5" data-lenses="comp,perf">
           <button class="stage-head" type="button" aria-expanded="true">
             <span class="stage-num">5</span>
             <span class="stage-head-info">
               <span class="stage-badges">
-                <span class="phase-pill">双透镜终审</span>
-                <span class="meta-badge">无引导空上下文盲听 + 事后动态核对</span>
+                <span class="phase-pill">忠实度核查</span>
+                <span class="meta-badge" style="background:var(--s5);border-color:var(--s5);color:#fff;">v6.1 新增 · 看谱 + 干湿排雷</span>
               </span>
-              <h3 class="stage-title">空上下文独立 Gemini 无引导匿名盲听挑卡</h3>
+              <h3 class="stage-title">干湿对齐 + 谱面忠实度独立核查（只查跑谱）</h3>
             </span>
             <span class="stage-chevron" aria-hidden="true">▼</span>
           </button>
           <div class="stage-body">
             <div class="detail-row">
               <span class="row-tag row-tag-method">方法</span>
-              <p class="detail-text">运行 stage5-blind-listen：把候选成品拷贝为匿名文件，新开完全空上下文的独立只读 Gemini。只给权威古典作曲与演奏著作书名及大师实录参照系，做开放式无引导盲听（绝不透露预期主声部、历史反馈总结清单或声学数值），盲听完成后再附本地声学体检交叉核对。</p>
+              <p class="detail-text">运行 stage5-fidelity：先由脚本计算干声与各渲染卡的逐小节 Chroma 音高轮廓相似度、局部时间漂移与音量异常，再派独立只读 Gemini 同时听干湿音频并核对总谱，专门排雷。</p>
             </div>
             <div class="detail-row">
               <span class="row-tag row-tag-check">看什么</span>
-              <p class="detail-text">不预设具体毛病方向，看盲听者独立听出的第一听觉角色、最出戏的 2 到 3 处短板、风格直觉与候选排序，杜绝引导提问造成的确认偏差。</p>
+              <p class="detail-text">只查忠实度、绝不评音色美丑：逐小节揪出有没有错音、漏音、私自加厚和弦、多余装饰加花、休止串音或明显节奏漂移。</p>
+            </div>
+            <div class="decision-grid">
+              <div class="dec-box dec-pass">
+                <div class="dec-head"><span>✓ 往前走（保真过关）</span><span class="dec-route">进入第 6 步</span></div>
+                <p class="dec-body">确认忠实原谱、无跑谱幻觉的候选卡，放行进入不看谱盲听选冠。</p>
+              </div>
+              <div class="dec-box dec-red">
+                <div class="dec-head"><span>✕ 淘汰跑谱废片</span><span class="dec-route">绝不混进盲听</span></div>
+                <p class="dec-body">哪怕加花听起来“挺顺耳”，只要跑谱即直接淘汰；若全部淘汰则回第 4 步调提示词重抽。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="flow-connector" aria-hidden="true"><span class="flow-line"></span><span class="flow-tip"></span></div>
+
+        <!-- Stage 6 -->
+        <article class="stage-card" id="stage-6" data-stage="6" data-lenses="comp,beethoven,perf">
+          <button class="stage-head" type="button" aria-expanded="true">
+            <span class="stage-num">6</span>
+            <span class="stage-head-info">
+              <span class="stage-badges">
+                <span class="phase-pill">不看谱盲听</span>
+                <span class="meta-badge">只收保真卡 · 3+3+3 原著书单</span>
+              </span>
+              <h3 class="stage-title">空上下文独立 Gemini 无引导匿名盲听选冠</h3>
+            </span>
+            <span class="stage-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="stage-body">
+            <div class="detail-row">
+              <span class="row-tag row-tag-method">方法</span>
+              <p class="detail-text">运行 stage6-blind-listen：只接收通过第 5 步忠实度核查的候选卡，拷贝为匿名文件交由完全空上下文、不看谱也不听干声的独立只读 Gemini，仅凭 3+3+3 原著书单与 2 套大师实录做开放盲听，盲听结束后再附声学体检交叉核对。</p>
+            </div>
+            <div class="detail-row">
+              <span class="row-tag row-tag-check">看什么</span>
+              <p class="detail-text">不预设具体毛病方向，看盲听者独立听出的主次角色、最出戏的 2 到 3 处短板、风格直觉与候选排序，彻底把“查跑谱”与“听音乐性”解耦。</p>
             </div>
             <div class="decision-grid">
               <div class="dec-box dec-pass">
                 <div class="dec-head"><span>✓ 往前走（通过）</span><span class="dec-route">定稿交付</span></div>
-                <p class="dec-body">选定最佳卡，同步发出五线谱 PDF、MusicXML/MIDI 与试听 MP3，实听拍板锁稿。</p>
+                <p class="dec-body">选定最佳卡，封装为静态谱面 MP4 视频 + 总谱文件，实听拍板锁稿。</p>
               </div>
               <div class="dec-box dec-red">
                 <div class="dec-head"><span>↻ 精调重渲 / 先锁谱</span><span class="dec-route">保谱调演</span></div>
-                <p class="dec-body">不毁已验证谱面，只调演奏动态、提示词或分轨比例重渲。若已够验谱质量，可先锁谱留待终版统一精修。</p>
+                <p class="dec-body">不毁已验证谱面，只调演奏动态或提示词重渲。若已够验谱质量，可先锁谱推进下一变奏。</p>
               </div>
             </div>
           </div>
@@ -1245,7 +1296,7 @@
         <div class="flow-connector" aria-hidden="true"><span class="flow-line"></span><span class="flow-tip"></span></div>
 
         <div class="delivery-capsule">
-          最终交付：总谱 PDF + MusicXML/MIDI + 试听 MP3 → 实听拍板锁稿
+          最终交付：静态谱面 MP4 视频 + 总谱 PDF/MusicXML/MIDI → 实听拍板锁稿
         </div>
       </div>
     </section>
@@ -1372,9 +1423,9 @@
       const filterText = document.getElementById('filterText');
       const filterClear = document.getElementById('filterClear');
       const lensNames = {
-        comp: '作曲与曲式透镜（第 0、2、5 步）',
-        beethoven: '贝多芬学五指纹（第 0、2、5 步）',
-        perf: '古典演奏五透镜 · v6 新增（第 3、4、5 步）',
+        comp: '作曲、和声与对位参照（第 0、2、5、6 步）',
+        beethoven: '贝多芬学参照（第 0、2、6 步）',
+        perf: '古典演奏参照（第 3、4、5、6 步）',
       };
       let activeLens = null;
 
