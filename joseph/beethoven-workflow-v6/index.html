@@ -926,7 +926,7 @@
           <span class="mini-num" style="background:var(--s2)">2</span>
           <span class="mini-main">
             <span class="mini-phase">跨模型冷审</span>
-            <span class="mini-sub">Opus 5.5 声部排错 + 贝多芬风格盲测</span>
+            <span class="mini-sub">Opus 5.5 盲读总谱（只审谱面逻辑，不碰音频）</span>
           </span>
           <span class="mini-branch branch-amber">橙 · 微调复验</span>
         </button>
@@ -936,7 +936,7 @@
           <span class="mini-num" style="background:var(--s3)">3</span>
           <span class="mini-main">
             <span class="mini-phase">演奏塑形 <span class="lens-tag" style="background:var(--s3)">v6 新增</span></span>
-            <span class="mini-sub">干声演奏化（焦点/分层/动态）+ 干声实听安检</span>
+            <span class="mini-sub">MIDI 力度分层量化体检 + 空上下文 Gemini 干声盲听</span>
           </span>
           <span class="mini-branch branch-red">红 · 调演奏复听</span>
         </button>
@@ -946,7 +946,7 @@
           <span class="mini-num" style="background:var(--s4)">4</span>
           <span class="mini-main">
             <span class="mini-phase">音乐厅渲染</span>
-            <span class="mini-sub">Lyria 4 指令解耦抽卡 + 声学健康门控</span>
+            <span class="mini-sub">Lyria 4 指令解耦抽卡 + 声学硬门控与动态测算</span>
           </span>
           <span class="mini-branch branch-red">红 · 重抽 / 切分轨</span>
         </button>
@@ -956,7 +956,7 @@
           <span class="mini-num" style="background:var(--s5)">5</span>
           <span class="mini-main">
             <span class="mini-phase">双透镜终审</span>
-            <span class="mini-sub">作曲 + 演奏双透镜盲听挑卡，对标大师录音</span>
+            <span class="mini-sub">空上下文独立 Gemini 匿名 A/B 盲听 + 客观动态辅助</span>
           </span>
           <span class="mini-branch branch-red">红 · 重渲 / 先锁谱</span>
         </button>
@@ -1103,16 +1103,16 @@
             <span class="stage-head-info">
               <span class="stage-badges">
                 <span class="phase-pill">跨模型冷审</span>
-                <span class="meta-badge">作曲透镜 · 盲测</span>
+                <span class="meta-badge">Opus 审谱 · 不碰音频</span>
               </span>
-              <h3 class="stage-title">Opus 5.5 声部排错与风格盲测</h3>
+              <h3 class="stage-title">Opus 5.5 盲读总谱排错与风格盲测</h3>
             </span>
             <span class="stage-chevron" aria-hidden="true">▼</span>
           </button>
           <div class="stage-body">
             <div class="detail-row">
               <span class="row-tag row-tag-method">方法</span>
-              <p class="detail-text">空上下文独立读谱（只作启发与诊断、不设一票否决），对照古典声部法则与贝多芬学五指纹盲测。</p>
+              <p class="detail-text">运行可执行脚本 stage2-opus-score：Opus 5.5 空上下文独立读符号总谱文本（只审谱面逻辑、不碰音频，不设一票否决），对照古典声部法则与贝多芬学五指纹盲测。</p>
             </div>
             <div class="detail-row">
               <span class="row-tag row-tag-check">看什么</span>
@@ -1140,16 +1140,16 @@
             <span class="stage-head-info">
               <span class="stage-badges">
                 <span class="phase-pill">演奏塑形</span>
-                <span class="meta-badge">v6 新增 · 演奏五透镜</span>
+                <span class="meta-badge">v6 新增 · 量化 + 盲听</span>
               </span>
-              <h3 class="stage-title">干声演奏化 + 干声实听安检</h3>
+              <h3 class="stage-title">MIDI 演奏化 + 量化体检与盲听安检</h3>
             </span>
             <span class="stage-chevron" aria-hidden="true">▼</span>
           </button>
           <div class="stage-body">
             <div class="detail-row">
               <span class="row-tag row-tag-method">方法</span>
-              <p class="detail-text">把 MIDI 从「播谱机」升级为「演奏稿」，按古典演奏五透镜逐小节雕琢动态、分层与微呼吸，并实听干声。</p>
+              <p class="detail-text">运行 stage3-perf-audit：把 MIDI 从「播谱机」升级为「演奏稿」，自动量化钢琴纵向分层力度差、大提琴与钢琴力度差和 200ms 动态跨度，并可启动空上下文独立 Gemini 盲听干声。</p>
             </div>
             <div class="detail-row">
               <span class="row-tag row-tag-check">看什么</span>
@@ -1214,16 +1214,16 @@
             <span class="stage-head-info">
               <span class="stage-badges">
                 <span class="phase-pill">双透镜终审</span>
-                <span class="meta-badge">耳听为实 · 大师标杆</span>
+                <span class="meta-badge">空上下文 Gemini 盲听 + 动态体检</span>
               </span>
-              <h3 class="stage-title">成品盲听挑卡（作曲 + 演奏）</h3>
+              <h3 class="stage-title">空上下文独立 Gemini 匿名 A/B 盲听挑卡</h3>
             </span>
             <span class="stage-chevron" aria-hidden="true">▼</span>
           </button>
           <div class="stage-body">
             <div class="detail-row">
               <span class="row-tag row-tag-method">方法</span>
-              <p class="detail-text">逐首实听候选音乐厅成品，用「贝多芬风格指纹 + 古典演奏五透镜」对照巴伦博伊姆与杜普雷等标杆择优。</p>
+              <p class="detail-text">运行 stage5-blind-listen：新开完全空上下文、不看谱也不带创作记忆的独立只读 Gemini，结合客观动态范围与分轨响度数据，用「贝多芬五指纹 + 古典演奏五透镜」对候选音乐厅成品做匿名 A/B 盲听排优。</p>
             </div>
             <div class="detail-row">
               <span class="row-tag row-tag-check">看什么</span>
