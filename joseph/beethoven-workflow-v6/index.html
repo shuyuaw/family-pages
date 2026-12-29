@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#FAF7F2" />
-  <title>贝多芬变奏曲 · v6 创作与演奏全流程</title>
+  <title>贝多芬变奏曲 · v6.3 创作与演奏全流程</title>
   <style>
     :root {
       --bg: #FAF7F2;
@@ -29,6 +29,7 @@
       --red-bg: #FDF0EE;
       --red-bd: #F0C1BA;
 
+      --s0a: #9A4A10; --s0a-bg: #FDF1E2; --s0a-bd: #E7BC89;
       --s0: #2C5E8A; --s0-bg: #EBF3FA; --s0-bd: #BDD6EC;
       --s1: #345973; --s1-bg: #EDF2F7; --s1-bd: #C4D4E0;
       --s2: #1D6E6B; --s2-bg: #E8F5F4; --s2-bd: #B9DFDD;
@@ -65,7 +66,7 @@
       left: 0;
       height: 3px;
       width: 0%;
-      background: linear-gradient(90deg, var(--s0), var(--amber), var(--green));
+      background: linear-gradient(90deg, var(--s0a), var(--s0), var(--green));
       z-index: 200;
       transition: width 80ms linear;
     }
@@ -85,7 +86,7 @@
       width: 56px;
       height: 4px;
       border-radius: 2px;
-      background: var(--amber);
+      background: var(--s0a);
       margin-bottom: 14px;
     }
 
@@ -93,7 +94,7 @@
       font-size: 12.5px;
       font-weight: 700;
       letter-spacing: 0.06em;
-      color: var(--amber);
+      color: var(--s0a);
       margin-bottom: 6px;
     }
 
@@ -184,9 +185,9 @@
     }
 
     .nav-pill.is-new {
-      border-color: var(--amber-bd);
-      color: var(--amber);
-      background: var(--amber-bg);
+      border-color: var(--s0a-bd);
+      color: var(--s0a);
+      background: var(--s0a-bg);
     }
 
     .nav-pill.active {
@@ -253,21 +254,23 @@
     .mini-node:active { transform: scale(0.99); }
 
     .mini-node.is-new {
-      background: var(--amber-bg);
-      border-color: var(--amber);
+      background: var(--s0a-bg);
+      border-color: var(--s0a);
+      border-width: 2px;
     }
 
     .mini-num {
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       color: #FFFFFF;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      letter-spacing: -0.02em;
     }
 
     .mini-main {
@@ -475,7 +478,7 @@
     }
 
     .stage-card.is-new {
-      border-color: var(--s3);
+      border-color: var(--s0a);
       border-width: 2px;
     }
 
@@ -484,7 +487,7 @@
     }
 
     .stage-card.is-pulse {
-      box-shadow: 0 0 0 4px rgba(181, 103, 18, 0.28), var(--shadow);
+      box-shadow: 0 0 0 4px rgba(154, 74, 16, 0.28), var(--shadow);
     }
 
     .stage-head {
@@ -500,7 +503,8 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .stage-card[data-stage="0"] .stage-head { background: var(--s0-bg); }
+    .stage-card[data-stage="0a"] .stage-head { background: var(--s0a-bg); border-bottom-color: var(--s0a-bd); }
+    .stage-card[data-stage="0b"] .stage-head { background: var(--s0-bg); }
     .stage-card[data-stage="1"] .stage-head { background: var(--s1-bg); }
     .stage-card[data-stage="2"] .stage-head { background: var(--s2-bg); }
     .stage-card[data-stage="3"] .stage-head { background: var(--s3-bg); border-bottom-color: var(--s3-bd); }
@@ -509,19 +513,21 @@
     .stage-card[data-stage="6"] .stage-head { background: var(--s6-bg); }
 
     .stage-num {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       color: #FFFFFF;
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       margin-top: 2px;
+      letter-spacing: -0.02em;
     }
-    .stage-card[data-stage="0"] .stage-num, .stage-card[data-stage="0"] .phase-pill { background: var(--s0); }
+    .stage-card[data-stage="0a"] .stage-num, .stage-card[data-stage="0a"] .phase-pill { background: var(--s0a); }
+    .stage-card[data-stage="0b"] .stage-num, .stage-card[data-stage="0b"] .phase-pill { background: var(--s0); }
     .stage-card[data-stage="1"] .stage-num, .stage-card[data-stage="1"] .phase-pill { background: var(--s1); }
     .stage-card[data-stage="2"] .stage-num, .stage-card[data-stage="2"] .phase-pill { background: var(--s2); }
     .stage-card[data-stage="3"] .stage-num, .stage-card[data-stage="3"] .phase-pill { background: var(--s3); }
@@ -561,8 +567,8 @@
     }
 
     .stage-card.is-new .meta-badge {
-      background: var(--s3);
-      border-color: var(--s3);
+      background: var(--s0a);
+      border-color: var(--s0a);
       color: #FFFFFF;
     }
 
@@ -612,18 +618,110 @@
       background: var(--bg-band);
       color: var(--ink);
     }
-    .stage-card[data-stage="0"] .row-tag-check { background: var(--s0-bg); color: var(--s0); }
+    .stage-card[data-stage="0a"] .row-tag-check { background: var(--s0a-bg); color: var(--s0a); }
+    .stage-card[data-stage="0b"] .row-tag-check { background: var(--s0-bg); color: var(--s0); }
     .stage-card[data-stage="1"] .row-tag-check { background: var(--s1-bg); color: var(--s1); }
     .stage-card[data-stage="2"] .row-tag-check { background: var(--s2-bg); color: var(--s2); }
     .stage-card[data-stage="3"] .row-tag-check { background: var(--s3-bg); color: var(--s3); }
     .stage-card[data-stage="4"] .row-tag-check { background: var(--s4-bg); color: var(--s4); }
     .stage-card[data-stage="5"] .row-tag-check { background: var(--s5-bg); color: var(--s5); }
+    .stage-card[data-stage="6"] .row-tag-check { background: var(--s6-bg); color: var(--s6); }
 
     .detail-text {
       margin: 0;
       font-size: 15px;
       color: var(--ink);
       line-height: 1.68;
+    }
+
+    .anatomy-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .anatomy-pill {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .anatomy-pill strong {
+      color: var(--s0a);
+    }
+
+    /* Interactive collapsible example inside Stage 0A */
+    .anatomy-demo {
+      margin: 12px 0 14px;
+      border: 1.5px solid var(--s0a-bd);
+      border-radius: 12px;
+      background: #FFFBF6;
+      overflow: hidden;
+    }
+
+    .anatomy-demo summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 14px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--s0a);
+      user-select: none;
+    }
+    .anatomy-demo summary::-webkit-details-marker { display: none; }
+
+    .anatomy-demo summary::after {
+      content: "展开示例 ▼";
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--s0a-bg);
+      border: 1px solid var(--s0a-bd);
+      flex-shrink: 0;
+    }
+    .anatomy-demo[open] summary::after {
+      content: "收起示例 ▲";
+    }
+
+    .demo-body {
+      padding: 0 14px 13px;
+      border-top: 1px dashed var(--s0a-bd);
+    }
+
+    .demo-item {
+      padding: 9px 0;
+      border-bottom: 1px solid #F1E5D5;
+      font-size: 13.8px;
+      line-height: 1.58;
+    }
+    .demo-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .demo-bar {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--s0a);
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+
+    .demo-map {
+      display: block;
+      margin-top: 3px;
+      color: var(--ink-sub);
+      font-size: 13.2px;
     }
 
     .decision-grid {
@@ -725,6 +823,9 @@
       font-weight: 700;
       color: var(--s1);
       margin-bottom: 3px;
+    }
+    .principle-item.is-new .principle-lead {
+      color: var(--s0a);
     }
 
     .principle-desc {
@@ -855,6 +956,7 @@
       .container { width: min(880px, calc(100% - 48px)); }
       .lens-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .decision-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .anatomy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .stage-body { padding: 18px 20px; }
       .stage-head { padding: 15px 20px; }
     }
@@ -873,9 +975,9 @@
 
   <header class="hero container" id="top">
     <div class="hero-accent"></div>
-    <div class="hero-eyebrow">WoO 45 1:1 临帖工程 · v6.1 工作流</div>
+    <div class="hero-eyebrow">WoO 45 1:1 临帖工程 · v6.3 工作流（新增 Stage 0A 原谱剖析）</div>
     <h1>贝多芬变奏曲 · 创作与演奏全流程</h1>
-    <p class="hero-sub">极简客观硬底线 + 3+3+3 原著参照系 + 渲染后「先查跑谱、再盲听」双轨核验</p>
+    <p class="hero-sub">动笔前先出《原谱解剖单》锁死留白与对答 → 极简硬底线 + 3+3+3 原著参照系 + 渲染后「先查跑谱、再盲听」</p>
     <div class="legend-row" aria-label="流转颜色图例">
       <span class="legend-item legend-green"><span class="legend-dot"></span>绿线：通过往前走</span>
       <span class="legend-item legend-amber"><span class="legend-dot"></span>橙线：微调后进下步</span>
@@ -887,14 +989,15 @@
     <div class="nav-scroll" id="navScroll">
       <a class="nav-pill active" href="#overview" data-target="overview">全景速览</a>
       <a class="nav-pill" href="#lenses" data-target="lenses">三透镜</a>
-      <a class="nav-pill" href="#stage-0" data-target="stage-0">0 临帖</a>
+      <a class="nav-pill is-new" href="#stage-0a" data-target="stage-0a">0A 原谱剖析 ★</a>
+      <a class="nav-pill" href="#stage-0b" data-target="stage-0b">0B 临帖立谱</a>
       <a class="nav-pill" href="#stage-1" data-target="stage-1">1 校验</a>
       <a class="nav-pill" href="#stage-2" data-target="stage-2">2 冷审</a>
       <a class="nav-pill" href="#stage-3" data-target="stage-3">3 演奏</a>
       <a class="nav-pill" href="#stage-4" data-target="stage-4">4 渲染</a>
-      <a class="nav-pill is-new" href="#stage-5" data-target="stage-5">5 忠实度 ★</a>
+      <a class="nav-pill" href="#stage-5" data-target="stage-5">5 忠实度</a>
       <a class="nav-pill" href="#stage-6" data-target="stage-6">6 盲听</a>
-      <a class="nav-pill" href="#principles" data-target="principles">四原则</a>
+      <a class="nav-pill" href="#principles" data-target="principles">五原则</a>
     </div>
   </nav>
 
@@ -902,17 +1005,27 @@
     <!-- Section 1: One-screen Overview Map -->
     <section class="section" id="overview">
       <div class="section-head">
-        <h2 class="section-title">一屏全景流程图</h2>
+        <h2 class="section-title">一屏全景流程图（0A → 6 共八步）</h2>
       </div>
-      <p class="section-note">点击任意一关，直接跳到下方详细说明。</p>
+      <p class="section-note">将原 Stage 0 拆为「0A 原谱剖析 → 0B 临帖立谱」，1–6 步编号与现有脚本命令保持一致。点击任意一关直达详解。</p>
       <div class="minimap">
-        <button class="mini-node" type="button" data-jump="stage-0">
-          <span class="mini-num" style="background:var(--s0)">0</span>
+        <button class="mini-node is-new" type="button" data-jump="stage-0a">
+          <span class="mini-num" style="background:var(--s0a)">0A</span>
+          <span class="mini-main">
+            <span class="mini-phase">原谱剖析 <span class="lens-tag" style="background:var(--s0a)">v6.3 新增</span></span>
+            <span class="mini-sub">逐小节拆解原谱真休止、音区与谱号切换、动机抛接 → 落盘《原谱解剖单》</span>
+          </span>
+          <span class="mini-branch branch-red">红 · 未解剖禁动笔</span>
+        </button>
+        <div class="mini-arrow" aria-hidden="true">↓</div>
+
+        <button class="mini-node" type="button" data-jump="stage-0b">
+          <span class="mini-num" style="background:var(--s0)">0B</span>
           <span class="mini-main">
             <span class="mini-phase">临帖立谱</span>
-            <span class="mini-sub">1:1 对标 WoO 45 原谱写出素颜总谱</span>
+            <span class="mini-sub">按 0A 留白预算，在降 A 大调 9/4 拍上写出素颜总谱</span>
           </span>
-          <span class="mini-branch branch-amber">橙 · 瘦身调谱</span>
+          <span class="mini-branch branch-amber">橙 · 对照 0A 瘦身</span>
         </button>
         <div class="mini-arrow" aria-hidden="true">↓</div>
 
@@ -956,11 +1069,11 @@
         </button>
         <div class="mini-arrow" aria-hidden="true">↓</div>
 
-        <button class="mini-node is-new" type="button" data-jump="stage-5">
+        <button class="mini-node" type="button" data-jump="stage-5">
           <span class="mini-num" style="background:var(--s5)">5</span>
           <span class="mini-main">
-            <span class="mini-phase">忠实度核查 <span class="lens-tag" style="background:var(--s5)">v6.1 新增</span></span>
-            <span class="mini-sub">干湿 Chroma 对齐 + 独立 Gemini 看谱核查跑谱与加花</span>
+            <span class="mini-phase">忠实度核查 <span class="lens-tag" style="background:var(--s5)">v6.2 两轮显微</span></span>
+            <span class="mini-sub">双频段干湿扫描 + 逐段显微核查跑谱与同和弦加花</span>
           </span>
           <span class="mini-branch branch-red">红 · 淘汰跑谱卡</span>
         </button>
@@ -995,7 +1108,7 @@
           </div>
           <div class="lens-ref">Schoenberg · Aldwell &amp; Schachter · Kent Kennan</div>
           <div class="lens-desc">单段专注单一织体与分工逻辑，守住降 A 大调 9/4 拍骨架，和声干净透明。</div>
-          <div class="lens-hint">点击高亮关联关卡（第 0、2、5、6 步）</div>
+          <div class="lens-hint">点击高亮关联关卡（第 0A、0B、2、5、6 步）</div>
         </button>
 
         <button class="lens-card" type="button" data-lens="beethoven" aria-pressed="false">
@@ -1005,7 +1118,7 @@
           </div>
           <div class="lens-ref">Rosen · Lockwood · Hatten ｜ 对照 WoO 45 / Op. 66 / WoO 46 原谱</div>
           <div class="lens-desc">单一动力引擎、弱拍突强与刀切突弱、硬朗拉弓筋骨、争辩式抢话、弱拍半音火花。</div>
-          <div class="lens-hint">点击高亮关联关卡（第 0、2、6 步）</div>
+          <div class="lens-hint">点击高亮关联关卡（第 0A、0B、2、6 步）</div>
         </button>
 
         <button class="lens-card" type="button" data-lens="perf" aria-pressed="false">
@@ -1028,7 +1141,7 @@
     <!-- Section 3: Stage-by-Stage Cards -->
     <section class="section" id="stages">
       <div class="section-head">
-        <h2 class="section-title">七步逐关详解</h2>
+        <h2 class="section-title">八步逐关详解（0A–6）</h2>
         <div class="seg-toggle" role="tablist" aria-label="卡片展开模式">
           <button class="seg-btn active" type="button" id="btnExpandAll" role="tab" aria-selected="true">全部展开</button>
           <button class="seg-btn" type="button" id="btnCollapseAll" role="tab" aria-selected="false">全部收起</button>
@@ -1036,36 +1149,101 @@
       </div>
 
       <div class="stages-list">
-        <!-- Stage 0 -->
-        <article class="stage-card" id="stage-0" data-stage="0" data-lenses="comp,beethoven">
+        <!-- Stage 0A (v6.3 NEW) -->
+        <article class="stage-card is-new" id="stage-0a" data-stage="0a" data-lenses="comp,beethoven">
           <button class="stage-head" type="button" aria-expanded="true">
-            <span class="stage-num">0</span>
+            <span class="stage-num">0A</span>
+            <span class="stage-head-info">
+              <span class="stage-badges">
+                <span class="phase-pill">原谱剖析</span>
+                <span class="meta-badge">v6.3 新增 · 动笔前必过前置关</span>
+              </span>
+              <h3 class="stage-title">逐小节原谱解剖与 8 小节留白预算映射</h3>
+            </span>
+            <span class="stage-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="stage-body">
+            <div class="detail-row">
+              <span class="row-tag row-tag-method">方法与产出物</span>
+              <p class="detail-text">不再只靠「扫一眼原谱图 + 一句话织体印象」直接敲音符。动笔写任何一首变奏前，必须先逐小节细读 Breitkopf 原谱页并落盘独立《原谱解剖单》（如 <code>var1_urtext_anatomy.md</code>），把原谱的呼吸与对话骨架拆成可核对的结构表。</p>
+            </div>
+            <div class="detail-row">
+              <span class="row-tag row-tag-check">解剖单必含四栏</span>
+              <div class="anatomy-grid">
+                <div class="anatomy-pill"><strong>1. 真休止拍位</strong>：标清哪几小节哪只手或哪件乐器彻底休止留白，以及目标单手/单声部休止占比。</div>
+                <div class="anatomy-pill"><strong>2. 音区与谱号切换</strong>：记录左手或大提琴何时切入高音/次中音谱号上移歌唱，杜绝惯性压死在低音区。</div>
+                <div class="anatomy-pill"><strong>3. 动机抛接点</strong>：标清「一停一答」「谁起 <code>sf</code> 谁接力」「跳音乒乓」的精确交接拍位。</div>
+                <div class="anatomy-pill"><strong>4. 8 小节留白预算</strong>：把原谱 16–24 小节结构按比例映射进我方 9/4 拍 8 小节，写死每小节主次与必留空拍。</div>
+              </div>
+            </div>
+
+            <details class="anatomy-demo" open>
+              <summary>实操样例：WoO 45 Var. I 原谱（page-02）解剖映射</summary>
+              <div class="demo-body">
+                <div class="demo-item">
+                  <span class="demo-bar">原谱 m.1–4</span>开篇 <code>fp</code> 琶音后，左手立刻彻底休止 1.5 小节让右手独唱回音与八分音符；第 4 小节右手拉住全音符长音，换左手接过八分音符应答。
+                  <span class="demo-map">→ 映射我方弱起 + Bar 1–2：左手点完和弦后真休止让位，右手清唱完再换左手浮出接力。</span>
+                </div>
+                <div class="demo-item">
+                  <span class="demo-bar">原谱 m.5–6 &amp; 9–11</span>左手多次切入高音谱号（Treble Clef），升到中高音区直接模仿右手的四音八分音符动机。
+                  <span class="demo-map">→ 映射我方 Bar 3–4：左手不再守在低音伴奏区，主动升入次中音/中音区做等高回声对答。</span>
+                </div>
+                <div class="demo-item">
+                  <span class="demo-bar">原谱 m.13–18</span>由左手先手给出强拍 <code>sf</code> 引领乐句，右手在弱拍错拍 <code>sf</code> 顶回；随后左手在 m.17 上行扫过再于 m.18 干净退场休止。
+                  <span class="demo-map">→ 映射我方 Bar 5–6：中段反客为主，安排左手先手起势与弱拍 <code>sf</code> 错拍拉锯。</span>
+                </div>
+                <div class="demo-item">
+                  <span class="demo-bar">原谱 m.21–24</span>典型三度跳音乒乓：右手三度跳音上行后立刻停在 <code>sf</code> 长音上，紧接着左手接力以三度跳音上行收束，而非双手齐弹。
+                  <span class="demo-map">→ 映射我方 Bar 7–8：右手先冲、停住留白，左手三度跳音接力冲顶后干脆休止收尾。</span>
+                </div>
+              </div>
+            </details>
+
+            <div class="decision-grid">
+              <div class="dec-box dec-pass">
+                <div class="dec-head"><span>✓ 往前走（解剖单落盘）</span><span class="dec-route">进入第 0B 步</span></div>
+                <p class="dec-body">四栏硬结构事实与 8 小节留白预算表写清落盘，允许开写脚本总谱。</p>
+              </div>
+              <div class="dec-box dec-red">
+                <div class="dec-head"><span>✕ 禁止盲写（拦停）</span><span class="dec-route">补全解剖单</span></div>
+                <p class="dec-body">若只有一句织体印象、未落实真休止拍位与抛接轨迹，严禁直接开写 compose 脚本。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="flow-connector" aria-hidden="true"><span class="flow-line"></span><span class="flow-tip"></span></div>
+
+        <!-- Stage 0B -->
+        <article class="stage-card" id="stage-0b" data-stage="0b" data-lenses="comp,beethoven">
+          <button class="stage-head" type="button" aria-expanded="true">
+            <span class="stage-num">0B</span>
             <span class="stage-head-info">
               <span class="stage-badges">
                 <span class="phase-pill">临帖立谱</span>
-                <span class="meta-badge">作曲 + 风格透镜</span>
+                <span class="meta-badge">按 0A 解剖单写实 · 作曲 + 风格透镜</span>
               </span>
-              <h3 class="stage-title">1:1 对标 WoO 45 原谱写实</h3>
+              <h3 class="stage-title">按原谱解剖单写出 9/4 拍素颜总谱</h3>
             </span>
             <span class="stage-chevron" aria-hidden="true">▼</span>
           </button>
           <div class="stage-body">
             <div class="detail-row">
               <span class="row-tag row-tag-method">方法</span>
-              <p class="detail-text">逐页对照贝多芬 WoO 45 对应变奏原谱，在降 A 大调 9/4 拍上用脚本写出单段素颜总谱。</p>
+              <p class="detail-text">严格对照第 0A 步落盘的《原谱解剖单》与 8 小节留白预算，在降 A 大调 9/4 拍上用脚本写出单段素颜总谱，确保真休止、音区上移与声部抛接逐拍兑现。</p>
             </div>
             <div class="detail-row">
               <span class="row-tag row-tag-check">看什么</span>
-              <p class="detail-text">紧扣本段单一织体与分工逻辑（不塞多余碎花），选定 2 到 3 条贝多芬学指纹，同步生成 PDF 总谱、MusicXML 与 MIDI。</p>
+              <p class="detail-text">核对成谱是否紧扣单一动力引擎、守住预算内的空拍留白与对话轨迹（不惯性塞满伴奏），选定 2 到 3 条贝多芬学指纹，同步生成 PDF 总谱、MusicXML 与 MIDI。</p>
             </div>
             <div class="decision-grid">
               <div class="dec-box dec-pass">
                 <div class="dec-head"><span>✓ 往前走（通过）</span><span class="dec-route">进入第 1 步</span></div>
-                <p class="dec-body">织体纯正、原曲血脉清晰，放行进入工程硬校验。</p>
+                <p class="dec-body">留白、对答轨迹与原曲血脉全部兑现，放行进入工程硬校验。</p>
               </div>
               <div class="dec-box dec-amber">
-                <div class="dec-head"><span>↻ 打回改谱</span><span class="dec-route">瘦身后进下步</span></div>
-                <p class="dec-body">若偏离对应段性格或塞入多余装饰，当场瘦身回素颜后再进校验。</p>
+                <div class="dec-head"><span>↻ 打回改谱</span><span class="dec-route">对照 0A 瘦身</span></div>
+                <p class="dec-body">若习惯性把休止拍填满、左手又跌回低音伴奏或塞入多余碎花，立刻对照 0A 解剖单瘦身返工。</p>
               </div>
             </div>
           </div>
@@ -1221,8 +1399,8 @@
 
         <div class="flow-connector" aria-hidden="true"><span class="flow-line"></span><span class="flow-tip"></span></div>
 
-        <!-- Stage 5 (v6.2 Two-Pass Upgraded) -->
-        <article class="stage-card is-new" id="stage-5" data-stage="5" data-lenses="comp,perf">
+        <!-- Stage 5 -->
+        <article class="stage-card" id="stage-5" data-stage="5" data-lenses="comp,perf">
           <button class="stage-head" type="button" aria-expanded="true">
             <span class="stage-num">5</span>
             <span class="stage-head-info">
@@ -1301,53 +1479,57 @@
       </div>
     </section>
 
-    <!-- Section 4: Four Core Principles -->
+    <!-- Section 4: Five Core Principles -->
     <section class="section" id="principles">
       <div class="section-head">
-        <h2 class="section-title">这套 v6 流程的四条核心防呆设计</h2>
+        <h2 class="section-title">这套 v6.3 流程的五条核心防呆设计</h2>
       </div>
       <div class="principles-box">
+        <div class="principle-item is-new">
+          <div class="principle-lead">1. 先解剖原谱、再落笔写音符（v6.3 新增）</div>
+          <p class="principle-desc">动笔前必须先落盘《原谱解剖单》，把原谱的真休止、谱号上移与动机抛接写成 8 小节留白预算，从源头避免靠印象写稿把声部填满。</p>
+        </div>
         <div class="principle-item">
-          <div class="principle-lead">1. 极简硬底线 + 弹性三透镜</div>
+          <div class="principle-lead">2. 极简硬底线 + 弹性三透镜</div>
           <p class="principle-desc">只有客观物理与工程故障一票否决，作曲、风格与演奏金标准只作启发和听后诊断，最终由真实听感拍板。</p>
         </div>
         <div class="principle-item">
-          <div class="principle-lead">2. 作曲与演奏严格分层</div>
+          <div class="principle-lead">3. 作曲与演奏严格分层</div>
           <p class="principle-desc">第 3 步起把「写对谱」和「演灵动」拆开，调平衡、纵向分层与呼吸时绝不破坏已过关的好谱面。</p>
         </div>
         <div class="principle-item">
-          <div class="principle-lead">3. 越靠前越省算力</div>
+          <div class="principle-lead">4. 越靠前越省算力</div>
           <p class="principle-desc">干声阶段就把大提琴抢戏、钢琴偏平拦下来，不指望 AI 渲染凭空救活扁平干声。</p>
         </div>
         <div class="principle-item">
-          <div class="principle-lead">4. 锁谱与终版母带分离</div>
+          <div class="principle-lead">5. 锁谱与终版母带分离</div>
           <p class="principle-desc">单段试听足以验谱即可果断锁稿推进下一变奏，12 首全锁后再统一做全曲演奏平衡与母带精修。</p>
         </div>
       </div>
 
       <div class="poster-card">
         <div class="poster-meta">
-          <div class="poster-title">原版高清一图流海报</div>
-          <div class="poster-sub">如需对照原版竖版全图，可点此打开支持 2× 缩放查看</div>
+          <div class="poster-title">早期 v6.0 静态一图流海报（参考存档）</div>
+          <div class="poster-sub">早期 7 步静态长图；最新 v6.3 完整流程（含 0A 原谱剖析与 5 两轮显微）以上方交互页为准</div>
         </div>
-        <button class="poster-btn" type="button" id="openPosterBtn">查看原版全景图</button>
+        <button class="poster-btn" type="button" id="openPosterBtn">查看存档全景图</button>
       </div>
     </section>
 
-    <footer>贝多芬变奏曲 · v6 创作与演奏全流程（移动与桌面双端适配版）</footer>
+    <footer>贝多芬变奏曲 · v6.3 创作与演奏全流程（移动与桌面双端适配版）</footer>
   </main>
 
   <!-- Full-screen Lightbox for original diagram -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="原版全景图预览">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="早期全景图预览">
     <div class="lb-bar">
-      <span class="lb-title">原版高清全图（点图片切换 1× / 2×）</span>
+      <span class="lb-title">早期 v6.0 静态全景图（点图片切换 1× / 2×）</span>
       <div class="lb-actions">
         <button class="lb-btn" type="button" id="lbZoomBtn">放大 2×</button>
         <button class="lb-btn" type="button" id="lbCloseBtn">关闭</button>
       </div>
     </div>
     <div class="lb-scroll" id="lbScroll">
-      <img class="lb-img" id="lbImg" src="assets/workflow_v6_full.webp" alt="贝多芬变奏曲 v6 创作与演奏全流程图原版全景海报" loading="lazy" decoding="async" />
+      <img class="lb-img" id="lbImg" src="assets/workflow_v6_full.webp" alt="贝多芬变奏曲 v6.0 创作与演奏全流程图存档海报" loading="lazy" decoding="async" />
     </div>
   </div>
 
@@ -1423,8 +1605,8 @@
       const filterText = document.getElementById('filterText');
       const filterClear = document.getElementById('filterClear');
       const lensNames = {
-        comp: '作曲、和声与对位参照（第 0、2、5、6 步）',
-        beethoven: '贝多芬学参照（第 0、2、6 步）',
+        comp: '作曲、和声与对位参照（第 0A、0B、2、5、6 步）',
+        beethoven: '贝多芬学参照（第 0A、0B、2、6 步）',
         perf: '古典演奏参照（第 3、4、5、6 步）',
       };
       let activeLens = null;
@@ -1519,7 +1701,7 @@
       openPosterBtn?.addEventListener('click', openLightbox);
       lbCloseBtn?.addEventListener('click', closeLightbox);
       lbZoomBtn?.addEventListener('click', () => setZoom(!lbImg?.classList.contains('zoomed')));
-      lbImg?.addEventListener('click', () => setZoom(!lbImg.classList.contains('zoomed')));
+      lbImg?.addEventListener('click', () => setZoom(!lbImg?.classList.contains('zoomed')));
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && lightbox?.classList.contains('open')) closeLightbox();
       });
