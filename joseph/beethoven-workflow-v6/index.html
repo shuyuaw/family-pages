@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#FAF7F2" />
-  <title>贝多芬变奏曲 · v6.5 创作与演奏全流程</title>
+  <title>贝多芬变奏曲 · v6.6 创作与演奏全流程</title>
   <style>
     :root {
       --bg: #FAF7F2;
@@ -978,7 +978,7 @@
 
   <header class="hero container" id="top">
     <div class="hero-accent"></div>
-    <div class="hero-eyebrow">WoO 45 1:1 临帖工程 · v6.5 工作流（0A 三轴专论 + 1 步反休止修复与留白统计）</div>
+    <div class="hero-eyebrow">WoO 45 1:1 临帖工程 · v6.6 工作流（0A 专论立骨 + 1 反休止修复 + 2A/2B 双轨原谱对照）</div>
     <h1>贝多芬变奏曲 · 创作与演奏全流程</h1>
     <p class="hero-sub">动笔前先循 Caplin / Sisman / Berry 出《原谱解剖单》→ 极简硬底线 + 4×3 原著参照系 + 渲染后「先查跑谱、再盲听」</p>
     <div class="legend-row" aria-label="流转颜色图例">
@@ -1045,8 +1045,8 @@
         <button class="mini-node" type="button" data-jump="stage-2">
           <span class="mini-num" style="background:var(--s2)">2</span>
           <span class="mini-main">
-            <span class="mini-phase">跨模型冷审</span>
-            <span class="mini-sub">Opus 5.5 盲读总谱（只审谱面逻辑，不碰音频）</span>
+            <span class="mini-phase">跨模型冷审（2A + 2B） <span class="lens-tag" style="background:var(--s2)">v6.6 双轨原谱对照</span></span>
+            <span class="mini-sub">2A Opus 纯文本盲审 + 2B 双轨原谱对照（权威数字谱走符号、扫描原谱直看匿名 PNG）</span>
           </span>
           <span class="mini-branch branch-amber">橙 · 微调复验</span>
         </button>
@@ -1301,36 +1301,39 @@
 
         <div class="flow-connector" aria-hidden="true"><span class="flow-line"></span><span class="flow-tip"></span></div>
 
-        <!-- Stage 2 -->
+        <!-- Stage 2 (v6.6 PARALLEL 2A + 2B) -->
         <article class="stage-card" id="stage-2" data-stage="2" data-lenses="anatomy,comp,beethoven">
           <button class="stage-head" type="button" aria-expanded="true">
             <span class="stage-num">2</span>
             <span class="stage-head-info">
               <span class="stage-badges">
                 <span class="phase-pill">跨模型冷审</span>
-                <span class="meta-badge">3+3 纯原著书单 · 不碰音频</span>
+                <span class="meta-badge" style="background:var(--s2);border-color:var(--s2);color:#fff;">v6.6 并行隔离 · 2A 符号 + 2B 双轨原谱对照</span>
               </span>
-              <h3 class="stage-title">Opus 5.5 无框开放式符号冷审</h3>
+              <h3 class="stage-title">2A Opus 盲审 + 2B 双轨原谱结构对照</h3>
             </span>
             <span class="stage-chevron" aria-hidden="true">▼</span>
           </button>
           <div class="stage-body">
             <div class="detail-row">
-              <span class="row-tag row-tag-method">方法</span>
-              <p class="detail-text">运行 stage2-opus-score：Opus 5.5 空上下文只读匿名符号总谱文本（绝不碰音频，绝不喂预设条框或五指纹清单，只给 A 组 3 本 + B 组 3 本原著参照系）。</p>
+              <span class="row-tag row-tag-method">两条并行且彻底隔离的冷审轨道（纯诊断不否决）</span>
+              <div class="anatomy-grid">
+                <div class="anatomy-pill"><strong style="color:var(--s2);">2A 独立符号冷审（stage2-opus-score）</strong>：Opus 5.5 空上下文只读匿名符号总谱文本（绝不碰音频，绝不喂预设条框或五指纹清单，只给 A 组 3 本 + B 组 3 本原著参照系）。</div>
+                <div class="anatomy-pill"><strong style="color:var(--s2);">2B 双轨原谱对照（stage2b-urtext-compare）</strong>：仅给 D 组 Caplin / Sisman / Berry 书单。有权威数字原谱时（如 Op. 66 的 .ly）走纯符号文本零误差对比；像 WoO 45 这种历史扫描原谱不做二次转写，直接把匿名原谱 PNG 与成谱 PNG 并排交给空上下文 Gemini 视觉对照。</div>
+              </div>
             </div>
             <div class="detail-row">
               <span class="row-tag row-tag-check">看什么</span>
-              <p class="detail-text">完全开放式挑刺：让审谱员独立揪出最突出的声部进行、对位节奏独立性、曲式结构与风格短板，明确区分技法硬伤与审美取舍。</p>
+              <p class="detail-text">2A 揪出声部进行、对位节奏独立性与和声结构短板；2B 专门捕捉“原谱有休止/谱号上移/声部抛接，但成谱不自觉写满”的宏观织体落差。两轨都明确区分结构短板与审美取舍。</p>
             </div>
             <div class="decision-grid">
               <div class="dec-box dec-pass">
                 <div class="dec-head"><span>✓ 往前走（通过）</span><span class="dec-route">进入第 3 步</span></div>
-                <p class="dec-body">声部干净、对位独立且古典筋骨立住，进入演奏塑形环节。</p>
+                <p class="dec-body">声部干净、对位独立且织体留白与原谱筋骨对得上，进入演奏塑形环节。</p>
               </div>
               <div class="dec-box dec-amber">
                 <div class="dec-head"><span>↻ 按需微调</span><span class="dec-route">复验后进下步</span></div>
-                <p class="dec-body">只采纳成立的声部与结构短板，改谱后复跑第 1 步硬校验。审美分歧留给实听拍板。</p>
+                <p class="dec-body">只采纳成立的声部与织体留白短板，改谱后复跑第 1 步硬校验。审美分歧留给实听拍板。</p>
               </div>
             </div>
           </div>
@@ -1495,7 +1498,7 @@
     <!-- Section 4: Five Core Principles -->
     <section class="section" id="principles">
       <div class="section-head">
-        <h2 class="section-title">这套 v6.5 流程的五条核心防呆设计</h2>
+        <h2 class="section-title">这套 v6.6 流程的五条核心防呆设计</h2>
       </div>
       <div class="principles-box">
         <div class="principle-item is-new">
@@ -1523,13 +1526,13 @@
       <div class="poster-card">
         <div class="poster-meta">
           <div class="poster-title">早期 v6.0 静态一图流海报（参考存档）</div>
-          <div class="poster-sub">早期 7 步静态长图；最新 v6.5 完整流程（含 0A 三轴剖析、1 反休止修复与 5 两轮显微）以上方交互页为准</div>
+          <div class="poster-sub">早期 7 步静态长图；最新 v6.6 完整流程（含 0A 三轴剖析、1 反休止修复、2A/2B 双轨对照与 5 两轮显微）以上方交互页为准</div>
         </div>
         <button class="poster-btn" type="button" id="openPosterBtn">查看存档全景图</button>
       </div>
     </section>
 
-    <footer>贝多芬变奏曲 · v6.5 创作与演奏全流程（移动与桌面双端适配版）</footer>
+    <footer>贝多芬变奏曲 · v6.6 创作与演奏全流程（移动与桌面双端适配版）</footer>
   </main>
 
   <!-- Full-screen Lightbox for original diagram -->
