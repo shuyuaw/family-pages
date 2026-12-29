@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#FAF7F2" />
-  <title>贝多芬变奏曲 · v6.3 创作与演奏全流程</title>
+  <title>贝多芬变奏曲 · v6.4 创作与演奏全流程</title>
   <style>
     :root {
       --bg: #FAF7F2;
@@ -327,7 +327,7 @@
       text-align: center;
     }
 
-    /* Section 2: Three Parallel Gold-Standard Lenses */
+    /* Section 2: Four Parallel Gold-Standard Lenses */
     .lens-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -348,9 +348,10 @@
     }
 
     .lens-card:active { transform: scale(0.99); }
+    .lens-card[data-lens="anatomy"] { background: var(--s0a-bg); border-color: var(--s0a); border-width: 2px; }
     .lens-card[data-lens="comp"] { background: var(--s2-bg); border-color: var(--s2-bd); }
     .lens-card[data-lens="beethoven"] { background: var(--s0-bg); border-color: var(--s0-bd); }
-    .lens-card[data-lens="perf"] { background: var(--s3-bg); border-color: var(--s3); border-width: 2px; }
+    .lens-card[data-lens="perf"] { background: var(--s3-bg); border-color: var(--s3-bd); }
 
     .lens-card.is-selected {
       box-shadow: 0 0 0 3px rgba(29, 38, 54, 0.16);
@@ -369,6 +370,7 @@
       font-size: 16px;
       font-weight: 700;
     }
+    .lens-card[data-lens="anatomy"] .lens-name { color: var(--s0a); }
     .lens-card[data-lens="comp"] .lens-name { color: var(--s2); }
     .lens-card[data-lens="beethoven"] .lens-name { color: var(--s0); }
     .lens-card[data-lens="perf"] .lens-name { color: var(--s3); }
@@ -380,6 +382,7 @@
       padding: 2px 9px;
       border-radius: 999px;
     }
+    .lens-card[data-lens="anatomy"] .lens-tag { background: var(--s0a); }
     .lens-card[data-lens="comp"] .lens-tag { background: var(--s2); }
     .lens-card[data-lens="beethoven"] .lens-tag { background: var(--s0); }
     .lens-card[data-lens="perf"] .lens-tag { background: var(--s3); }
@@ -954,7 +957,7 @@
     /* Desktop / Tablet Enhancements */
     @media (min-width: 760px) {
       .container { width: min(880px, calc(100% - 48px)); }
-      .lens-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lens-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .decision-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .anatomy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .stage-body { padding: 18px 20px; }
@@ -975,9 +978,9 @@
 
   <header class="hero container" id="top">
     <div class="hero-accent"></div>
-    <div class="hero-eyebrow">WoO 45 1:1 临帖工程 · v6.3 工作流（新增 Stage 0A 原谱剖析）</div>
+    <div class="hero-eyebrow">WoO 45 1:1 临帖工程 · v6.4 工作流（Stage 0A 原谱剖析 + 三本剖析专论定型）</div>
     <h1>贝多芬变奏曲 · 创作与演奏全流程</h1>
-    <p class="hero-sub">动笔前先出《原谱解剖单》锁死留白与对答 → 极简硬底线 + 3+3+3 原著参照系 + 渲染后「先查跑谱、再盲听」</p>
+    <p class="hero-sub">动笔前先循 Caplin / Sisman / Berry 出《原谱解剖单》→ 极简硬底线 + 4×3 原著参照系 + 渲染后「先查跑谱、再盲听」</p>
     <div class="legend-row" aria-label="流转颜色图例">
       <span class="legend-item legend-green"><span class="legend-dot"></span>绿线：通过往前走</span>
       <span class="legend-item legend-amber"><span class="legend-dot"></span>橙线：微调后进下步</span>
@@ -988,7 +991,7 @@
   <nav class="sticky-nav" aria-label="流程快速导航">
     <div class="nav-scroll" id="navScroll">
       <a class="nav-pill active" href="#overview" data-target="overview">全景速览</a>
-      <a class="nav-pill" href="#lenses" data-target="lenses">三透镜</a>
+      <a class="nav-pill" href="#lenses" data-target="lenses">四透镜</a>
       <a class="nav-pill is-new" href="#stage-0a" data-target="stage-0a">0A 原谱剖析 ★</a>
       <a class="nav-pill" href="#stage-0b" data-target="stage-0b">0B 临帖立谱</a>
       <a class="nav-pill" href="#stage-1" data-target="stage-1">1 校验</a>
@@ -1012,8 +1015,8 @@
         <button class="mini-node is-new" type="button" data-jump="stage-0a">
           <span class="mini-num" style="background:var(--s0a)">0A</span>
           <span class="mini-main">
-            <span class="mini-phase">原谱剖析 <span class="lens-tag" style="background:var(--s0a)">v6.3 新增</span></span>
-            <span class="mini-sub">逐小节拆解原谱真休止、音区与谱号切换、动机抛接 → 落盘《原谱解剖单》</span>
+            <span class="mini-phase">原谱剖析 <span class="lens-tag" style="background:var(--s0a)">v6.4 专论立骨</span></span>
+            <span class="mini-sub">循 Caplin / Sisman / Berry 拆解曲式功能、变奏手法与织体留白 → 落盘《原谱解剖单》</span>
           </span>
           <span class="mini-branch branch-red">红 · 未解剖禁动笔</span>
         </button>
@@ -1093,22 +1096,32 @@
       </div>
     </section>
 
-    <!-- Section 2: Three Gold-Standard Lenses -->
+    <!-- Section 2: Four Gold-Standard Lenses -->
     <section class="section" id="lenses">
       <div class="section-head">
-        <h2 class="section-title">三组弹性金标准透镜</h2>
+        <h2 class="section-title">四组弹性金标准透镜（4×3 原著参照系）</h2>
       </div>
-      <p class="section-note">只作启发与听后诊断，绝不自动一票否决。点任一张透镜卡，可高亮下方对应关卡。</p>
+      <p class="section-note">四组各三本、彼此正交零重叠；只作剖析启发与听后诊断，绝不自动一票否决。点任一张透镜卡，可高亮下方对应关卡。</p>
 
       <div class="lens-grid">
+        <button class="lens-card" type="button" data-lens="anatomy" aria-pressed="false">
+          <div class="lens-top">
+            <span class="lens-name">原谱剖析透镜</span>
+            <span class="lens-tag">v6.4 新增</span>
+          </div>
+          <div class="lens-ref">William E. Caplin · Elaine Sisman · Wallace Berry</div>
+          <div class="lens-desc">横向拆解曲式与乐句功能、纵向定位古典变奏手法、立体核查织体密度、真休止留白与音区空间。</div>
+          <div class="lens-hint">点击高亮关联关卡（第 0A、0B、2 步）</div>
+        </button>
+
         <button class="lens-card" type="button" data-lens="comp" aria-pressed="false">
           <div class="lens-top">
             <span class="lens-name">作曲与曲式透镜</span>
             <span class="lens-tag">已有</span>
           </div>
           <div class="lens-ref">Schoenberg · Aldwell &amp; Schachter · Kent Kennan</div>
-          <div class="lens-desc">单段专注单一织体与分工逻辑，守住降 A 大调 9/4 拍骨架，和声干净透明。</div>
-          <div class="lens-hint">点击高亮关联关卡（第 0A、0B、2、5、6 步）</div>
+          <div class="lens-desc">单段专注单一织体与分工逻辑，守住降 A 大调 9/4 拍骨架，和声缩减与对位干净透明。</div>
+          <div class="lens-hint">点击高亮关联关卡（第 0B、2、5、6 步）</div>
         </button>
 
         <button class="lens-card" type="button" data-lens="beethoven" aria-pressed="false">
@@ -1149,31 +1162,31 @@
       </div>
 
       <div class="stages-list">
-        <!-- Stage 0A (v6.3 NEW) -->
-        <article class="stage-card is-new" id="stage-0a" data-stage="0a" data-lenses="comp,beethoven">
+        <!-- Stage 0A (v6.4 FORMALIZED) -->
+        <article class="stage-card is-new" id="stage-0a" data-stage="0a" data-lenses="anatomy,beethoven">
           <button class="stage-head" type="button" aria-expanded="true">
             <span class="stage-num">0A</span>
             <span class="stage-head-info">
               <span class="stage-badges">
                 <span class="phase-pill">原谱剖析</span>
-                <span class="meta-badge">v6.3 新增 · 动笔前必过前置关</span>
+                <span class="meta-badge">v6.4 定型 · Caplin / Sisman / Berry 三轴立骨</span>
               </span>
-              <h3 class="stage-title">逐小节原谱解剖与 8 小节留白预算映射</h3>
+              <h3 class="stage-title">三轴学术剖谱与 8 小节留白预算映射</h3>
             </span>
             <span class="stage-chevron" aria-hidden="true">▼</span>
           </button>
           <div class="stage-body">
             <div class="detail-row">
               <span class="row-tag row-tag-method">方法与产出物</span>
-              <p class="detail-text">不再只靠「扫一眼原谱图 + 一句话织体印象」直接敲音符。动笔写任何一首变奏前，必须先逐小节细读 Breitkopf 原谱页并落盘独立《原谱解剖单》（如 <code>var1_urtext_anatomy.md</code>），把原谱的呼吸与对话骨架拆成可核对的结构表。</p>
+              <p class="detail-text">不再凭直觉“扫一眼原谱图”就敲音符。动笔前必须以 <strong>Caplin《古典曲式》+ Sisman《海顿与古典变奏曲》+ Berry《音乐中的结构功能》</strong> 为金标准剖析透镜，逐小节细读 Breitkopf 原谱页并落盘独立《原谱解剖单》（如 <code>var1_urtext_anatomy.md</code>）。</p>
             </div>
             <div class="detail-row">
-              <span class="row-tag row-tag-check">解剖单必含四栏</span>
+              <span class="row-tag row-tag-check">解剖单必含四栏（三轴专论 + 8 小节落地）</span>
               <div class="anatomy-grid">
-                <div class="anatomy-pill"><strong>1. 真休止拍位</strong>：标清哪几小节哪只手或哪件乐器彻底休止留白，以及目标单手/单声部休止占比。</div>
-                <div class="anatomy-pill"><strong>2. 音区与谱号切换</strong>：记录左手或大提琴何时切入高音/次中音谱号上移歌唱，杜绝惯性压死在低音区。</div>
-                <div class="anatomy-pill"><strong>3. 动机抛接点</strong>：标清「一停一答」「谁起 <code>sf</code> 谁接力」「跳音乒乓」的精确交接拍位。</div>
-                <div class="anatomy-pill"><strong>4. 8 小节留白预算</strong>：把原谱 16–24 小节结构按比例映射进我方 9/4 拍 8 小节，写死每小节主次与必留空拍。</div>
+                <div class="anatomy-pill"><strong>1. 横向曲式功能（Caplin）</strong>：逐小节标出呈示、展开、切分与终止式（HC/IAC/PAC），确保把原谱 16–24 小节按比例映射进 8 小节时不砍断乐句呼吸。</div>
+                <div class="anatomy-pill"><strong>2. 变奏手法定位（Sisman）</strong>：明确本段属于装饰、对位或性格变奏，锁死常量和声骨架与表层变奏手段，兼顾整套变奏的能量排布。</div>
+                <div class="anatomy-pill"><strong>3. 立体织体与留白（Berry）</strong>：按织体密度、声部独立性与音区空间标清真休止拍位、谱号上移音区与动机抛接轨迹。</div>
+                <div class="anatomy-pill"><strong>4. 8 小节留白预算表</strong>：把前三轴落成我方 9/4 拍 8 小节的逐小节主次分工与必留空拍，杜绝惯性把休止填满。</div>
               </div>
             </div>
 
@@ -1215,7 +1228,7 @@
         <div class="flow-connector" aria-hidden="true"><span class="flow-line"></span><span class="flow-tip"></span></div>
 
         <!-- Stage 0B -->
-        <article class="stage-card" id="stage-0b" data-stage="0b" data-lenses="comp,beethoven">
+        <article class="stage-card" id="stage-0b" data-stage="0b" data-lenses="anatomy,comp,beethoven">
           <button class="stage-head" type="button" aria-expanded="true">
             <span class="stage-num">0B</span>
             <span class="stage-head-info">
@@ -1289,7 +1302,7 @@
         <div class="flow-connector" aria-hidden="true"><span class="flow-line"></span><span class="flow-tip"></span></div>
 
         <!-- Stage 2 -->
-        <article class="stage-card" id="stage-2" data-stage="2" data-lenses="comp,beethoven">
+        <article class="stage-card" id="stage-2" data-stage="2" data-lenses="anatomy,comp,beethoven">
           <button class="stage-head" type="button" aria-expanded="true">
             <span class="stage-num">2</span>
             <span class="stage-head-info">
@@ -1482,16 +1495,16 @@
     <!-- Section 4: Five Core Principles -->
     <section class="section" id="principles">
       <div class="section-head">
-        <h2 class="section-title">这套 v6.3 流程的五条核心防呆设计</h2>
+        <h2 class="section-title">这套 v6.4 流程的五条核心防呆设计</h2>
       </div>
       <div class="principles-box">
         <div class="principle-item is-new">
-          <div class="principle-lead">1. 先解剖原谱、再落笔写音符（v6.3 新增）</div>
-          <p class="principle-desc">动笔前必须先落盘《原谱解剖单》，把原谱的真休止、谱号上移与动机抛接写成 8 小节留白预算，从源头避免靠印象写稿把声部填满。</p>
+          <div class="principle-lead">1. 先循专论解剖原谱、再落笔写音符（v6.4 定型）</div>
+          <p class="principle-desc">动笔前必以 Caplin / Sisman / Berry 三轴原著方法落盘《原谱解剖单》，锁死乐句功能、变奏手段与 8 小节留白预算，从源头杜绝靠直觉填满声部。</p>
         </div>
         <div class="principle-item">
-          <div class="principle-lead">2. 极简硬底线 + 弹性三透镜</div>
-          <p class="principle-desc">只有客观物理与工程故障一票否决，作曲、风格与演奏金标准只作启发和听后诊断，最终由真实听感拍板。</p>
+          <div class="principle-lead">2. 极简硬底线 + 弹性四透镜</div>
+          <p class="principle-desc">只有客观物理与工程故障一票否决，原谱剖析、作曲、风格与演奏四组金标准只作启发和听后诊断，最终由真实听感拍板。</p>
         </div>
         <div class="principle-item">
           <div class="principle-lead">3. 作曲与演奏严格分层</div>
@@ -1510,13 +1523,13 @@
       <div class="poster-card">
         <div class="poster-meta">
           <div class="poster-title">早期 v6.0 静态一图流海报（参考存档）</div>
-          <div class="poster-sub">早期 7 步静态长图；最新 v6.3 完整流程（含 0A 原谱剖析与 5 两轮显微）以上方交互页为准</div>
+          <div class="poster-sub">早期 7 步静态长图；最新 v6.4 完整流程（含 0A 三轴原谱剖析与 5 两轮显微）以上方交互页为准</div>
         </div>
         <button class="poster-btn" type="button" id="openPosterBtn">查看存档全景图</button>
       </div>
     </section>
 
-    <footer>贝多芬变奏曲 · v6.3 创作与演奏全流程（移动与桌面双端适配版）</footer>
+    <footer>贝多芬变奏曲 · v6.4 创作与演奏全流程（移动与桌面双端适配版）</footer>
   </main>
 
   <!-- Full-screen Lightbox for original diagram -->
@@ -1605,7 +1618,8 @@
       const filterText = document.getElementById('filterText');
       const filterClear = document.getElementById('filterClear');
       const lensNames = {
-        comp: '作曲、和声与对位参照（第 0A、0B、2、5、6 步）',
+        anatomy: '原谱剖析参照：Caplin / Sisman / Berry（第 0A、0B、2 步）',
+        comp: '作曲、和声与对位参照（第 0B、2、5、6 步）',
         beethoven: '贝多芬学参照（第 0A、0B、2、6 步）',
         perf: '古典演奏参照（第 3、4、5、6 步）',
       };
