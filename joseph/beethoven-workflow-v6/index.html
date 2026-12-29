@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#FAF7F2" />
-  <title>贝多芬变奏曲 · v6.4 创作与演奏全流程</title>
+  <title>贝多芬变奏曲 · v6.5 创作与演奏全流程</title>
   <style>
     :root {
       --bg: #FAF7F2;
@@ -978,7 +978,7 @@
 
   <header class="hero container" id="top">
     <div class="hero-accent"></div>
-    <div class="hero-eyebrow">WoO 45 1:1 临帖工程 · v6.4 工作流（Stage 0A 原谱剖析 + 三本剖析专论定型）</div>
+    <div class="hero-eyebrow">WoO 45 1:1 临帖工程 · v6.5 工作流（0A 三轴专论 + 1 步反休止修复与留白统计）</div>
     <h1>贝多芬变奏曲 · 创作与演奏全流程</h1>
     <p class="hero-sub">动笔前先循 Caplin / Sisman / Berry 出《原谱解剖单》→ 极简硬底线 + 4×3 原著参照系 + 渲染后「先查跑谱、再盲听」</p>
     <div class="legend-row" aria-label="流转颜色图例">
@@ -1035,8 +1035,8 @@
         <button class="mini-node" type="button" data-jump="stage-1">
           <span class="mini-num" style="background:var(--s1)">1</span>
           <span class="mini-main">
-            <span class="mini-phase">工程硬底线</span>
-            <span class="mini-sub">极简客观数值校验（只拦硬错）</span>
+            <span class="mini-phase">工程硬底线 <span class="lens-tag" style="background:var(--s1)">v6.5 修反休止</span></span>
+            <span class="mini-sub">极简客观数值校验（单手休止不再误报八度）+ 不否决单手休止占比统计</span>
           </span>
           <span class="mini-branch branch-red">红 · 报错拦停</span>
         </button>
@@ -1271,20 +1271,20 @@
             <span class="stage-head-info">
               <span class="stage-badges">
                 <span class="phase-pill">工程硬底线</span>
-                <span class="meta-badge">自动硬门控</span>
+                <span class="meta-badge" style="background:var(--s1);border-color:var(--s1);color:#fff;">v6.5 修反休止漏洞 · 附休止统计</span>
               </span>
-              <h3 class="stage-title">极简客观数值校验</h3>
+              <h3 class="stage-title">极简客观数值校验 + 单手休止占比统计</h3>
             </span>
             <span class="stage-chevron" aria-hidden="true">▼</span>
           </button>
           <div class="stage-body">
             <div class="detail-row">
               <span class="row-tag row-tag-method">方法</span>
-              <p class="detail-text">程序自动核验乐谱与参考干声的客观工程指标（只拦无争议硬错，绝不夹带主观审美红线）。</p>
+              <p class="detail-text">运行 <code>verify_milestone1.py</code> 与 <code>stage1-hard-gate</code>：自动核验乐谱与干声的客观工程指标（只拦无争议硬错），已修复单手休止/单声部独奏误报外声部平行八度的反休止漏洞，并同步输出不否决的单手/分轨休止占比诊断，便于回看第 0A 步留白预算。</p>
             </div>
             <div class="detail-row">
               <span class="row-tag row-tag-check">看什么</span>
-              <p class="detail-text">弱起 3 拍与 9/4 拍小节时长准确、强拍和声无错音撞音、大提琴音域合法、WAV 不削波、左右声道平衡、无异常长死寂。</p>
+              <p class="detail-text">硬门控：弱起 3 拍与 9/4 拍小节时长准确、强拍和声与双声部连续进行无错音硬伤、大提琴音域合法、WAV 不削波、左右声道平衡、无异常长死寂。纯诊断（不否决）：钢琴左右手/大提琴休止占比、单声部独唱占比与全休止占比。</p>
             </div>
             <div class="decision-grid">
               <div class="dec-box dec-pass">
@@ -1495,7 +1495,7 @@
     <!-- Section 4: Five Core Principles -->
     <section class="section" id="principles">
       <div class="section-head">
-        <h2 class="section-title">这套 v6.4 流程的五条核心防呆设计</h2>
+        <h2 class="section-title">这套 v6.5 流程的五条核心防呆设计</h2>
       </div>
       <div class="principles-box">
         <div class="principle-item is-new">
@@ -1523,13 +1523,13 @@
       <div class="poster-card">
         <div class="poster-meta">
           <div class="poster-title">早期 v6.0 静态一图流海报（参考存档）</div>
-          <div class="poster-sub">早期 7 步静态长图；最新 v6.4 完整流程（含 0A 三轴原谱剖析与 5 两轮显微）以上方交互页为准</div>
+          <div class="poster-sub">早期 7 步静态长图；最新 v6.5 完整流程（含 0A 三轴剖析、1 反休止修复与 5 两轮显微）以上方交互页为准</div>
         </div>
         <button class="poster-btn" type="button" id="openPosterBtn">查看存档全景图</button>
       </div>
     </section>
 
-    <footer>贝多芬变奏曲 · v6.4 创作与演奏全流程（移动与桌面双端适配版）</footer>
+    <footer>贝多芬变奏曲 · v6.5 创作与演奏全流程（移动与桌面双端适配版）</footer>
   </main>
 
   <!-- Full-screen Lightbox for original diagram -->
