@@ -1422,20 +1422,20 @@
             <span class="stage-head-info">
               <span class="stage-badges">
                 <span class="phase-pill">忠实度核查</span>
-                <span class="meta-badge" style="background:var(--s5);border-color:var(--s5);color:#fff;">v6.2 两轮显微 · 防同和弦加花</span>
+                <span class="meta-badge" style="background:var(--s5);border-color:var(--s5);color:#fff;">v6.7.1 规则遥测 + 两轮显微</span>
               </span>
-              <h3 class="stage-title">双频段干湿扫描 + 逐段显微忠实度核查（只查跑谱）</h3>
+              <h3 class="stage-title">四维规则式物理扫描 + 逐段显微忠实度核查（只查跑谱）</h3>
             </span>
             <span class="stage-chevron" aria-hidden="true">▼</span>
           </button>
           <div class="stage-body">
             <div class="detail-row">
               <span class="row-tag row-tag-method">方法</span>
-              <p class="detail-text">运行 stage5-fidelity：先做双频段客观扫描（全频 Chroma 轮廓 + 82–440Hz 不折叠半音大提琴频段 1.5 秒滑窗，专抓同和弦内偷偷移动/加花），再执行两轮独立只读 Gemini 核查：第一轮整曲粗筛淘汰明显事故，第二轮对过关候选卡切出约 6.5 秒（约 2 小节）干湿对齐切片，逐对显微复核大提琴与钢琴。</p>
+              <p class="detail-text">运行 stage5-fidelity：先跑四维规则式物理遥测（4 秒粗段 + 0.55 秒细粒度全频 Chroma 抓短促错音、20ms 干湿休止/跳音落差比抓踏板踩糊、82–440Hz 低中频 1.5 秒滑窗抓大提琴/左手偷动），再由独立只读 Gemini 按音高、节奏休止、奏法踏板三轴执行两轮核查（整曲粗筛 + 约 6.5 秒干湿切片显微复核）。</p>
             </div>
             <div class="detail-row">
               <span class="row-tag row-tag-check">看什么</span>
-              <p class="detail-text">只查忠实度、绝不评音色美丑：逐拍核查有无错音、漏音、把长音偷偷改成移动音、私自加厚和弦、多余装饰加花、休止串音或明显节奏漂移。</p>
+              <p class="detail-text">只查谱面忠实度、绝不评音色美丑：逐拍核查有无错音、漏音、把长音改成移动音、私自加厚和弦、多余加花、吞掉休止或把干脆跳音踩成重踏板连奏。</p>
             </div>
             <div class="decision-grid">
               <div class="dec-box dec-pass">
@@ -1506,8 +1506,8 @@
           <p class="principle-desc">动笔前必以 Sisman / Berry / Clive Brown 三轴落盘《原谱解剖单》，同时锁清变奏结构、留白轨迹与连断装饰性格，不再漏掉原谱歌唱性。</p>
         </div>
         <div class="principle-item">
-          <div class="principle-lead">2. 极简硬底线 + 11 本正交弹性透镜</div>
-          <p class="principle-desc">只有客观物理与工程故障一票否决，四组原著透镜只作启发和听后诊断，最终由真实听感拍板。</p>
+          <div class="principle-lead">2. 规则式检查按条增补，大模型审查严守 3 本原著（v6.7.1 固化）</div>
+          <p class="principle-desc">确定性物理与工程规则（Stage 1/3/4 与 Stage 5 前端遥测）发现漏洞就按条补齐；大模型主导的审美与结构冷审始终严守每组 3 本正交原著维度，绝不堆砌零碎补丁清单。</p>
         </div>
         <div class="principle-item">
           <div class="principle-lead">3. 作曲与演奏严格分层</div>
